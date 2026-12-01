@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lecture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="fond" id="fond"></div>
+<div class="liseuse">
+  <div class="barre">
+    <a href="index.html" title="Bibliothèque">←</a>
+    <div class="titre" id="titre"></div>
+    <button id="btnChap" title="Chapitres">☰</button>
+    <button id="btnReg" title="Réglages">Aa</button>
+  </div>
+  <div class="zone" id="zone">
+    <div class="page" id="page"></div>
+    <div class="page mesure" id="mesure"></div>
+    <div class="tap g" id="tapG"></div>
+    <div class="tap d" id="tapD"></div>
+  </div>
+  <div class="pied">
+    <span id="numPage"></span>
+    <div class="barre-prog"><div id="prog"></div></div>
+    <span id="pct"></span>
+  </div>
+</div>
+
+<div class="panneau" id="pChap"><div class="boite"><h3>Chapitres</h3><div id="listeChap"></div></div></div>
+<div class="panneau" id="pReg"><div class="boite">
+  <h3>Taille du texte</h3>
+  <div class="reglage choix" id="tailles">
+    <button data-v="16">A−</button><button data-v="19">A</button><button data-v="22">A+</button><button data-v="26">A++</button>
+  </div>
+  <h3>Thème</h3>
+  <div class="reglage choix" id="themes">
+    <button data-v="">Clair</button><button data-v="sepia">Sépia</button><button data-v="sombre">Sombre</button>
+  </div>
+</div></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const id = new URLSearchParams(location.search).get('livre');
+  let livre, blocs = [], pages = [], courant = 0;
+
+  // Réglages
+  const theme = store.get('theme'); if (theme) document.documentElement.dataset.theme = theme;
+  const taille = store.get('taille') || 19;
+  document.documentElement.style.setProperty('--font-size', taille + 'px');
+
+  Promise.all([
+    fetch('livres/' + encodeURIComponent(id) + '/livre.json').then(r => r.json()),
+    fetch('livres/index.json').then(r => r.json()).catch(() => [])
+  ]).then(([data, liste]) => {
+    livre = data;
+    // couverture : page 1 du livre + fond transparent
+    const e = liste.find(x => x.id === id);
+    if (e && e.couverture) {
+      const src = `livres/${encodeURIComponent(id)}/${e.couverture}`;
+      $('fond').style.backgroundImage = `url('${src}')`;
+      blocs.push({ t: 'c', ci: 0, src });
+    }
+    document.title = livre.titre;
+    $('titre').textContent = livre.titre;
+    // Aplatir le livre en blocs : titres de chapitre + paragraphes (découpés en mots)
+    livre.chapitres.forEach((c, ci) => {
+      blocs.push({ t: 'h', ci, titre: c.titre, sur: c.surtitre || '' });
+      c.paragraphes.forEach(p => blocs.push(typeof p === 'string'
+        ? { t: 'p', ci, mots: p.split(/\s+/).filter(Boolean) }
+        : p.inter ? { t: 's', ci, titre: p.inter }
+        : { t: 'i', ci, src: 'livres/' + encodeURIComponent(id) + '/' + p.img, l: p.l, h: p.h }));
+    });
+    $('listeChap').innerHTML = '';
+    livre.chapitres.forEach((c, ci) => {
+      const b = document.createElement('button');
+      b.className = 'chap'; b.textContent = c.titre; b.dataset.ci = ci;
+      b.onclick = () => { const hb = blocs.findIndex(x => x.t === 'h' && x.ci === ci); afficher(pages.findIndex(p => p.debut.b === hb)); fermer(); };
+      $('listeChap').appendChild(b);
+    });
+    const pos = store.get('pos:' + id);
+    const go = () => paginer(pos ? pos.ancre : { b: 0, m: 0 });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  }).catch(() => { $('page').innerHTML = '<p>Livre introuvable.</p>'; });
+
+  // ---- Pagination : remplir chaque page jusqu'à ce qu'elle déborde ----
+  function rendreBloc(bl, debut, fin) {
+    if (bl.t === 'h') {
+      const h = document.createElement('h2');
+      if (bl.sur) { const s = document.createElement('small'); s.textContent = bl.sur; h.appendChild(s); }
+      h.appendChild(document.createTextNode(bl.titre));
+      return h;
+    }
+    if (bl.t === 'c') {
+      const f = document.createElement('figure'), im = document.createElement('img');
+      f.className = 'couv'; im.src = bl.src; im.alt = livre.titre; f.appendChild(im); return f;
+    }
+    if (bl.t === 's') { const h = document.createElement('h3'); h.textContent = bl.titre; return h; }
+    if (bl.t === 'i') {
+      const f = document.createElement('figure'), im = document.createElement('img');
+      im.src = bl.src; im.alt = ''; im.width = bl.l; im.height = bl.h; im.decoding = 'async';
+      if (debut) im.style.maxHeight = debut + 'px';     // image réduite pour tenir dans la place restante
+      f.appendChild(im); return f;
+    }
+    const p = document.createElement('p');
+    p.className = debut === 0 ? 'indent' : 'suite';
+    p.textContent = bl.mots.slice(debut, fin).join(' ');
+    return p;
+  }
+  // Déborde si le bas du dernier élément dépasse la zone de texte (mesure exacte, avec 4px de marge de sécurité)
+  const deborde = el => {
+    const der = el.lastElementChild; if (!der) return false;
+    const r = el.getBoundingClientRect(), pb = parseFloat(getComputedStyle(el).paddingBottom) || 0;
+    return der.getBoundingClientRect().bottom > r.bottom - pb - 4 || el.scrollWidth > el.clientWidth + 1;
+  };
+
+  function paginer(ancre) {
+    const m = $('mesure');
+    const cs = getComputedStyle(m);
+    document.documentElement.style.setProperty('--hpage', (m.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) + 'px');
+    pages = [];
+    let b = 0, w = 0;
+    while (b < blocs.length) {
+      m.innerHTML = '';
+      const page = { debut: { b, m: w }, elts: [] };
+      let premier = true;
+      while (b < blocs.length) {
+        const bl = blocs[b];
+        if (bl.t === 'c') {                                 // couverture : seule sur la première page
+          if (!premier) break;
+          m.appendChild(rendreBloc(bl)); page.elts.push([b]); b++; break;
+        }
+        if (bl.t === 'h' && !premier) break;               // un chapitre commence toujours sur une nouvelle page
+        if (bl.t === 'h') { m.appendChild(rendreBloc(bl)); page.elts.push([b]); b++; premier = false; continue; }
+        if (bl.t === 's') {                                 // intertitre : jamais seul en bas de page
+          const h = rendreBloc(bl); m.appendChild(h);
+          let ok = !deborde(m);
+          const nx = blocs[b + 1];
+          if (ok && nx && nx.t === 'p') {
+            const t = rendreBloc(nx, 0, Math.min(nx.mots.length, 12)); m.appendChild(t);
+            ok = !deborde(m); m.removeChild(t);
+          }
+          if (ok || premier) { page.elts.push([b]); b++; w = 0; premier = false; continue; }
+          m.removeChild(h); break;
+        }
+        if (bl.t === 'i') {                                 // image : sur cette page si elle tient, sinon sur la suivante
+          const f = rendreBloc(bl); m.appendChild(f);
+          if (premier || !deborde(m)) { page.elts.push([b]); b++; w = 0; premier = false; continue; }
+          // pas la place en entier : si au moins 40 % de la page reste libre, on réduit l'image pour éviter une page à moitié vide
+          m.removeChild(f);
+          const der = m.lastElementChild, cs2 = getComputedStyle(m);
+          const reste = m.getBoundingClientRect().bottom - parseFloat(cs2.paddingBottom) - (der ? der.getBoundingClientRect().bottom + 16 : 0) - 8;
+          const hp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hpage'));
+          let place = false;
+          for (let h = Math.floor(reste); h > hp * 0.4; h -= 20) {
+            const f2 = rendreBloc(bl, h); m.appendChild(f2);
+            if (!deborde(m)) { page.elts.push([b, h]); b++; w = 0; place = true; break; }
+            m.removeChild(f2);
+          }
+          if (place) continue;
+          break;
+        }
+        const el = rendreBloc(bl, w, bl.mots.length);
+        m.appendChild(el);
+        if (!deborde(m)) { page.elts.push([b, w, bl.mots.length]); b++; w = 0; premier = false; continue; }
+        // Le paragraphe ne tient pas en entier : chercher combien de mots tiennent
+        let lo = w, hi = bl.mots.length;
+        while (lo < hi) {
+          const mid = Math.ceil((lo + hi) / 2);
+          el.textContent = bl.mots.slice(w, mid).join(' ');
+          if (deborde(m)) hi = mid - 1; else lo = mid;
+        }
+        if (lo > w) { page.elts.push([b, w, lo]); w = lo; }
+        else { m.removeChild(el); if (premier) { page.elts.push([b, w, w + 1]); w++; } }
+        break;
+      }
+      pages.push(page);
+    }
+    // retrouver la page qui contient l'ancre (pour garder sa place après un changement de taille)
+    let idx = 0;
+    pages.forEach((p, i) => { const d = p.debut; if (d.b < ancre.b || (d.b === ancre.b && d.m <= ancre.m)) idx = i; });
+    afficher(idx);
+  }
+
+  function afficher(i, sens) {
+    courant = Math.max(0, Math.min(pages.length - 1, i));
+    const pg = $('page');
+    pg.innerHTML = '';
+    pages[courant].elts.forEach(([b, d, f]) => pg.appendChild(rendreBloc(blocs[b], d, f)));
+    pg.classList.remove('anim-g', 'anim-d'); void pg.offsetWidth;
+    if (sens) pg.classList.add(sens > 0 ? 'anim-g' : 'anim-d');
+    const pct = Math.round((courant + 1) / pages.length * 100);
+    $('numPage').textContent = (courant + 1) + ' / ' + pages.length;
+    $('pct').textContent = pct + ' %';
+    $('prog').style.width = pct + '%';
+    const ci = blocs[pages[courant].debut.b].ci;
+    document.querySelectorAll('.chap').forEach(b => b.classList.toggle('actif', +b.dataset.ci === ci));
+    store.set('pos:' + id, { ancre: pages[courant].debut, pct });
+    // sécurité : si la page affichée déborde quand même, on re-découpe une fois
+    if (deborde(pg) && !afficher.reessai) { afficher.reessai = true; paginer(pages[courant].debut); afficher.reessai = false; }
+  }
+  const allerA = (i, sens) => { if (i >= 0 && i < pages.length && i !== courant) afficher(i, sens); };
+  const suivante = () => allerA(courant + 1, 1);
+  const precedente = () => allerA(courant - 1, -1);
+
+  // ---- Navigation : clavier, clic sur les bords, glissement ----
+  $('tapD').onclick = suivante; $('tapG').onclick = precedente;
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); suivante(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); precedente(); }
+    if (e.key === 'Escape') fermer();
+  });
+  let x0 = null, y0 = null;
+  $('zone').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $('zone').addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? suivante() : precedente();
+    x0 = null;
+  });
+
+  // ---- Panneaux et réglages ----
+  const fermer = () => document.querySelectorAll('.panneau').forEach(p => p.classList.remove('ouvert'));
+  $('btnChap').onclick = () => $('pChap').classList.add('ouvert');
+  $('btnReg').onclick = () => $('pReg').classList.add('ouvert');
+  document.querySelectorAll('.panneau').forEach(p => p.addEventListener('click', e => { if (e.target === p) fermer(); }));
+  const marquer = (grp, v) => document.querySelectorAll('#' + grp + ' button').forEach(b => b.classList.toggle('actif', b.dataset.v === String(v)));
+  marquer('tailles', taille); marquer('themes', theme || '');
+  document.querySelectorAll('#tailles button').forEach(b => b.onclick = () => {
+    document.documentElement.style.setProperty('--font-size', b.dataset.v + 'px');
+    store.set('taille', +b.dataset.v); marquer('tailles', b.dataset.v);
+    if (pages.length) paginer(pages[courant].debut);
+  });
+  document.querySelectorAll('#themes button').forEach(b => b.onclick = () => {
+    if (b.dataset.v) document.documentElement.dataset.theme = b.dataset.v; else delete document.documentElement.dataset.theme;
+    store.set('theme', b.dataset.v || null); marquer('themes', b.dataset.v);
+  });
+  // Re-découper dès que la zone de lecture change de taille (fenêtre, zoom, barre d'outils mobile…)
+  let rt, taillePrec = '';
+  const surTaille = () => {
+    const z = $('zone'), t = z.clientWidth + 'x' + z.clientHeight;
+    if (t === taillePrec) return; taillePrec = t;
+    clearTimeout(rt); rt = setTimeout(() => pages.length && paginer(pages[courant].debut), 150);
+  };
+  if (window.ResizeObserver) new ResizeObserver(surTaille).observe($('zone')); else addEventListener('resize', surTaille);
+})();
+</script>
+</body>
+</html>
