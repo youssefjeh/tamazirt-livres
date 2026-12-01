@@ -4,31 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adliss iZRI</title>
+  <meta name="description" content="Adliss — les livres de Youssef Jehbali : récits et mémoire de Tamazirt, à lire page après page.">
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Tifinagh&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="accueil">
-  <div class="bande" aria-hidden="true"></div>
-  <div class="yaz" aria-hidden="true">ⵣ</div>
-  <main class="biblio">
-    <header class="entete">
-      <img class="logo" src="assets/logo-izri.png" alt="iZRI — Where Vision Meets Heritage">
-      <div>
-        <h1>Mes livres</h1>
-        <p class="langues">ⴰⴷⵍⵉⵙ · Adlis · Livres · Books</p>
-      </div>
-    </header>
-    <p class="sous-titre">Choisis un livre et commence à lire, page après page.</p>
-    <div class="ornement" aria-hidden="true"></div>
-    <div class="grille" id="grille"><p class="vide">Chargement…</p></div>
-  </main>
+  <header class="heros">
+    <div class="photo" role="img" aria-label="Paysage de l'Atlas"></div>
+    <div class="contenu">
+      <img class="logo" src="assets/logo-izri-clair.png" alt="iZRI — Where Vision Meets Heritage">
+      <h1>Adliss — les livres de Tamazirt</h1>
+      <div class="ligne"></div>
+      <p class="langues">ⴰⴷⵍⵉⵙ · Livres · Books</p>
+      <p class="intro">Des récits nés de la terre, de la mémoire et de ceux qui la portent. À lire page après page, sur téléphone comme sur ordinateur.</p>
+    </div>
+    <div class="defile" aria-hidden="true"></div>
+  </header>
+
+  <section class="rayon">
+    <main class="biblio">
+      <p class="surtitre">Bibliothèque</p>
+      <h2>Mes livres</h2>
+      <div class="ligne"></div>
+      <div class="grille" id="grille"><p class="vide">Chargement…</p></div>
+    </main>
+  </section>
+
   <footer class="pied-accueil">
-    <div class="ornement" aria-hidden="true"></div>
-    <p>Youssef Jehbali · Zaouiat Ouzdine · Tamazirt</p>
+    <img class="logo" src="assets/logo-izri-clair.png" alt="iZRI">
+    <blockquote>« Une tradition qui survit n'est pas celle qui refuse les outils nouveaux. C'est celle qui sait s'en servir sans se perdre. »</blockquote>
+    <div class="ligne"></div>
+    <small>Youssef Jehbali · Zaouiat Ouzdine · Tamazirt</small>
   </footer>
-  <div class="bande bas" aria-hidden="true"></div>
+
   <script>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     const couleurs = ['#7a3b2e', '#2f4f6f', '#3e5c3a', '#5b3a6b', '#8a5a1f', '#24524f'];
