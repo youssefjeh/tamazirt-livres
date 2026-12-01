@@ -88,3 +88,38 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .choix button { flex: 1; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
 .choix button.actif { border-color: var(--accent); color: var(--accent); }
 .vide { color: var(--muted); padding: 40px 0; }
+
+/* ---------- Accueil : décor amazigh ---------- */
+:root { --or: #b8913a; --encre: #1d1a17; }
+body.accueil {
+  min-height: 100vh; display: flex; flex-direction: column; position: relative; overflow-x: hidden;
+  background-color: var(--bg);
+  /* treillis de losanges, comme sur les tapis et les portes */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b8913a' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 18 L46 32 L32 46 L18 32 Z'/%3E%3C/g%3E%3Cg fill='%231d1a17' fill-opacity='.18'%3E%3Ccircle cx='32' cy='32' r='2.2'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='64' cy='0' r='2'/%3E%3Ccircle cx='0' cy='64' r='2'/%3E%3Ccircle cx='64' cy='64' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+[data-theme="sombre"] body.accueil { --encre: #e4dfd6; }
+/* bandeaux en haut et en bas : triangles et losanges noir et or */
+.bande { height: 22px; flex-shrink: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Crect width='44' height='22' fill='%231d1a17'/%3E%3Cpath d='M0 22 L11 4 L22 22 Z M22 0 L33 18 L44 0 Z' fill='%23b8913a'/%3E%3Cpath d='M22 8 L26 12 L22 16 L18 12 Z' fill='%23faf7f0'/%3E%3C/svg%3E") repeat-x; }
+/* grand symbole yaz en filigrane */
+.yaz { position: absolute; right: 0; top: 90px; font-size: 520px; line-height: 1; color: var(--or); opacity: .09;
+  pointer-events: none; user-select: none; font-family: "Noto Sans Tifinagh", system-ui, sans-serif; }
+.accueil .biblio { position: relative; flex: 1; width: 100%; }
+.entete { display: flex; align-items: center; gap: 22px; margin-bottom: 10px; }
+.entete .logo { width: 150px; height: auto; flex-shrink: 0; }
+.entete h1 { margin: 0; }
+.langues { margin: 4px 0 0; font-family: var(--vintage), "Noto Sans Tifinagh", sans-serif; color: var(--or); letter-spacing: .12em; font-size: 17px; }
+.accueil .sous-titre { margin: 6px 0 18px; }
+.ornement { height: 14px; margin: 0 0 28px; opacity: .8;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 7 H28' stroke='%23b8913a' stroke-width='1'/%3E%3Cpath d='M14 1 L20 7 L14 13 L8 7 Z' fill='none' stroke='%231d1a17' stroke-width='1.2'/%3E%3Ccircle cx='14' cy='7' r='1.6' fill='%23b8913a'/%3E%3C/svg%3E") repeat-x center; }
+.accueil .livre .couverture { box-shadow: 0 10px 24px rgba(0,0,0,.22), inset 6px 0 0 rgba(0,0,0,.15); outline: 1px solid rgba(184,145,58,.35); outline-offset: 4px; }
+.accueil .livre .meta { background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 6px 4px; border-radius: 4px; }
+.pied-accueil { max-width: 960px; width: 100%; margin: 0 auto; padding: 0 16px 22px; text-align: center; color: var(--muted);
+  font-family: var(--vintage); letter-spacing: .08em; font-size: 15px; }
+.pied-accueil .ornement { margin-bottom: 12px; }
+@media (max-width: 560px) {
+  .entete { gap: 14px; }
+  .entete .logo { width: 96px; }
+  .yaz { font-size: 300px; top: 170px; }
+  .biblio h1 { font-size: 32px !important; }
+}
