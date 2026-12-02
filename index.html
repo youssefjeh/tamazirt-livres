@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body class="accueil">
   <header class="heros">
@@ -31,8 +31,8 @@
       <a class="fenetre ici" href="#bibliotheque">
         <div class="vue" style="background-image:url('assets/izri/adliss.jpg')"></div>
         <div class="cartouche">
-          <span class="embleme texte">ⴰⴷⵍⵉⵙ</span>
-          <h3>Adliss</h3>
+          <img class="embleme" src="assets/izri/logo-idlissn.png" alt="">
+          <h3>iZRI.Idlissn</h3>
           <p class="devise">Livres · Récits de Tamazirt</p>
           <p class="desc">Les livres de Youssef Jehbali, à lire page après page.</p>
           <span class="entrer">Ouvrir la bibliothèque</span>
@@ -42,7 +42,7 @@
         <div class="vue" style="background-image:url('assets/izri/pic.jpg')"></div>
         <div class="cartouche">
           <img class="embleme" src="assets/izri/logo-pic.png" alt="">
-          <h3>iZRI.pic</h3>
+          <h3>iZRI.Tiwllafin</h3>
           <p class="devise">Visual Art &amp; Photography</p>
           <p class="desc">L'âme de la culture amazighe à travers l'objectif.</p>
           <span class="entrer">Découvrir</span>
@@ -92,15 +92,32 @@
 
   <footer class="pied-accueil">
     <img class="logo" src="assets/logo-izri-clair.png" alt="iZRI">
-    <blockquote>« Une tradition qui survit n'est pas celle qui refuse les outils nouveaux. C'est celle qui sait s'en servir sans se perdre. »</blockquote>
+    <blockquote>"From the gaze of our ancestors to the vision of tomorrow — we carry the light of Tamazight across generations."</blockquote>
     <div class="ligne"></div>
-    <small>Youssef Jehbali · Zaouiat Ouzdine · Tamazirt</small>
+    <nav class="liens">
+      <a data-izri="about">About</a>
+      <a href="#bibliotheque">iZRI.Idlissn</a>
+      <a data-izri="pic">iZRI.Tiwllafin</a>
+      <a data-izri="ora">iZRI.ora</a>
+      <a data-izri="artisanal">iZRI.artisanal</a>
+      <a data-izri="community">iZRI.community</a>
+    </nav>
+    <div class="reseaux">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+    </div>
+    <div class="bas">
+      <p>© <span id="annee">2026</span> iZRI Cultural Group. All rights reserved.</p>
+      <p class="racines">Rooted in South-East Morocco • Amazigh Heritage</p>
+    </div>
   </footer>
 
   <script>
     // Adresse du site iZRI : les autres fenêtres y mènent (change-la ici si besoin)
-    const SITE_IZRI = 'https://izri.dev/';
+    const SITE_IZRI = 'https://izrigrp.github.io/iZRI/';
     document.querySelectorAll('[data-izri]').forEach(a => { a.href = SITE_IZRI + '#' + a.dataset.izri; a.target = '_blank'; a.rel = 'noopener'; });
+    document.getElementById('annee').textContent = new Date().getFullYear();
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     const couleurs = ['#7a3b2e', '#2f4f6f', '#3e5c3a', '#5b3a6b', '#8a5a1f', '#24524f'];
     fetch('livres/index.json').then(r => r.json()).then(livres => {

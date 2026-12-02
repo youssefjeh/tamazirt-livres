@@ -177,3 +177,19 @@ body.accueil { background: var(--sable); color: var(--charbon); font-family: var
   .fenetre .devise { font-size: 14px; }
   .fenetre .embleme { width: 50px; height: 50px; }
 }
+
+/* Pied de page comme iZRI */
+.pied-accueil { padding: 80px 24px 40px; }
+.pied-accueil .logo { width: auto; height: 90px; }
+.pied-accueil blockquote { margin: 28px auto 30px; }
+.pied-accueil .ligne { width: 96px; background: rgba(201,162,77,.4); margin: 0 auto 38px; }
+.pied-accueil .liens { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; margin-bottom: 36px; }
+.pied-accueil .liens a, .pied-accueil .reseaux a { color: rgba(250,246,239,.5); text-decoration: none; font-size: 14px; transition: color .3s; cursor: pointer; }
+.pied-accueil .liens a:hover, .pied-accueil .reseaux a:hover { color: var(--safran); }
+.pied-accueil .reseaux { display: flex; justify-content: center; gap: 24px; margin-bottom: 48px; }
+.pied-accueil .reseaux a { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: rgba(250,246,239,.4); }
+.pied-accueil .reseaux svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pied-accueil .bas { max-width: 900px; margin: 0 auto; padding-top: 32px; border-top: 1px solid rgba(250,246,239,.1); font-size: 12px; }
+.pied-accueil .bas p { margin: 0; color: rgba(250,246,239,.3); }
+.pied-accueil .bas .racines { color: rgba(250,246,239,.2); margin-top: 8px; }
+@media (max-width: 560px) { .pied-accueil .liens { gap: 12px 22px; } }
