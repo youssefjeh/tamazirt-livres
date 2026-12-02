@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Reading</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <div class="fond" id="fond"></div>
@@ -50,7 +50,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   const id = new URLSearchParams(location.search).get('livre');
-  let livre, blocs = [], pages = [], courant = 0;
+  let livre, blocs = [], pages = [], courant = 0, rtl = false;
 
   // Réglages
   const theme = store.get('theme'); if (theme) document.documentElement.dataset.theme = theme;
@@ -68,6 +68,14 @@
       const src = `livres/${encodeURIComponent(id)}/${e.couverture}`;
       $('fond').style.backgroundImage = `url('${src}')`;
       blocs.push({ t: 'c', ci: 0, src });
+    }
+    // Livre en arabe : lecture de droite à gauche, police arabe
+    rtl = livre.langue === 'ar';
+    if (livre.langue && !rtl) ['page', 'mesure'].forEach(k => { $(k).lang = livre.langue; });   // césure dans la bonne langue
+    if (rtl) {
+      document.body.classList.add('rtl');
+      ['page', 'mesure'].forEach(k => { $(k).lang = 'ar'; $(k).dir = 'rtl'; });
+      $('titre').dir = 'rtl'; $('listeChap').dir = 'rtl';
     }
     document.title = livre.titre;
     $('titre').textContent = livre.titre;
@@ -196,7 +204,7 @@
     pg.innerHTML = '';
     pages[courant].elts.forEach(([b, d, f]) => pg.appendChild(rendreBloc(blocs[b], d, f)));
     pg.classList.remove('anim-g', 'anim-d'); void pg.offsetWidth;
-    if (sens) pg.classList.add(sens > 0 ? 'anim-g' : 'anim-d');
+    if (sens) pg.classList.add((sens > 0) !== rtl ? 'anim-g' : 'anim-d');   // en arabe, la page arrive par la gauche
     const pct = Math.round((courant + 1) / pages.length * 100);
     $('numPage').textContent = (courant + 1) + ' / ' + pages.length;
     $('pct').textContent = pct + '%';
@@ -212,10 +220,13 @@
   const precedente = () => allerA(courant - 1, -1);
 
   // ---- Navigation : clavier, clic sur les bords, glissement ----
-  $('tapD').onclick = suivante; $('tapG').onclick = precedente;
+  // en arabe (droite à gauche) : la page suivante est à gauche
+  $('tapD').onclick = () => rtl ? precedente() : suivante();
+  $('tapG').onclick = () => rtl ? suivante() : precedente();
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); suivante(); }
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); precedente(); }
+    const avant = rtl ? 'ArrowLeft' : 'ArrowRight', arriere = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === avant || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); suivante(); }
+    if (e.key === arriere || e.key === 'PageUp') { e.preventDefault(); precedente(); }
     if (e.key === 'Escape') fermer();
   });
   let x0 = null, y0 = null;
@@ -223,7 +234,7 @@
   $('zone').addEventListener('touchend', e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? suivante() : precedente();
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0) !== rtl ? suivante() : precedente();
     x0 = null;
   });
 

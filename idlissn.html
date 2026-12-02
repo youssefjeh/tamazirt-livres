@@ -7,8 +7,8 @@
   <meta name="description" content="Adliss — the books of Youssef Jehbali: stories and memory of Tamazirt, to read page by page.">
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body class="accueil page-salle">
   <nav class="haut sur-sombre">
@@ -63,12 +63,13 @@
         const fond = l.couverture ? `background-image:url('livres/${l.id}/${l.couverture}')`
                                   : `background:${l.couleur || couleurs[i % couleurs.length]}`;
         a.innerHTML = `<div class="couverture" style="${fond}"><div class="t"></div><div class="a"></div></div>
-                       <div class="meta"><div class="n"></div><div class="prog">${prog}</div></div>`;
+                       <div class="meta"><div class="n"></div><div class="prog" dir="ltr">${prog}</div></div>`;
         if (!l.couverture) {   // a cover image already contains the title
           a.querySelector('.t').textContent = l.titre;
           a.querySelector('.a').textContent = l.auteur || '';
         }
         a.querySelector('.n').textContent = l.titre;
+        if (l.langue === 'ar') { a.dir = 'rtl'; a.lang = 'ar'; a.classList.add('ar'); }
         g.appendChild(a);
       });
     }).catch(() => {

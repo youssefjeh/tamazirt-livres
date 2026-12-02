@@ -1,0 +1,519 @@
+{
+ "titre": "TAMAZIRT - The Man and His Land",
+ "auteur": "Youssef Jehbali",
+ "langue": "en",
+ "chapitres": [
+  {
+   "surtitre": "INTRODUCTION",
+   "titre": "HOW THIS BOOK WAS BORN",
+   "paragraphes": [
+    "This book was not born from a writing project. It was born from a conversation.",
+    "It all began with a question I had been asking myself for a long time without finding the right words for it: why is it that nowhere else do I feel what I feel when I arrive in Zaouiat Ouzdine? I put that question to Claude, an artificial intelligence made by Anthropic. And from that first question grew a conversation that stretched over several nights, as I shared memories, photos and details I had never taken the time to tell anyone in full, in that order and with that precision.",
+    "I say it with pride and without the slightest embarrassment: this book was written with the help of artificial intelligence. But I want to be precise about what that means, because it is not what people usually imagine. Every fact, every word in Tamazight, every detail about Taâchourt, about Boukhou, about Afkkir, about Akhnchouch, about Baba, comes from my memory and from what my family told me. Yet this book is more than a collection of facts. The way they are arranged, linked to one another, and the meaning that can be drawn from them — what the silent apprenticeship at Tabhirt says about a community that passes on knowledge without ever teaching it, what Talghmt teaches about roots that carry no weight — all of that was built in the conversation, back and forth: I told, I corrected, I clarified, until the text said exactly what I meant.",
+    "Artificial intelligence brought the wording and the structure into chapters — the ability to write quickly what I was putting into words, to keep the text coherent over dozens of pages, to suggest phrasings that I then kept, adjusted or rejected. A writing tool, in the most demanding sense of the term. Not a tool that thinks for me.",
+    "I see no contradiction between using cutting-edge technology and telling an Amazigh tradition that is centuries old. On the contrary: it may be the most concrete proof of what this book has been trying to say from the start — that you can carry your roots anywhere, with any tool at hand, without making them any smaller. Boukhou himself changes his costume every year, cut from a new Awtm, without ever losing what he stands for. In its own way, this book is a new Lfdam: a new material to carry the same memory.",
+    "A tradition that survives is not one that refuses new tools. It is one that knows how to use them without losing itself.",
+    "It is also possible that the pages that follow are missing details I did not think to mention, or that some information contains small mistakes — a detail slightly bent by my own memory. If so, I will correct them later, either in this book or in another one devoted entirely to a particular aspect of Tamazirt that deserves, on its own, more room than I could give it here.",
+    "This book is dedicated to Baba, to Zaouiat Ouzdine, and to everyone who, like me, carries a Tamazirt with them, wherever life has taken them."
+   ]
+  },
+  {
+   "surtitre": "CHAPTER I",
+   "titre": "THE MAN AND HIS LAND",
+   "paragraphes": [
+    {
+     "inter": "A simple question"
+    },
+    "There is a question I have been asking myself for a long time, without ever quite managing to put it into words — until the day I simply asked it out loud. I love to travel. I have seen comfortable cities, places where everything is designed for well-being, where nothing is materially lacking. And yet — nowhere, never, have I felt what I feel the moment I set foot in Zaouiat Ouzdine.",
+    "It is not a question of comfort. I have had comfort elsewhere, and the comfort was real. Nor is it a question of landscape, even though the landscape of Ouzdine — the red earth, the palm trees, the immense sky of Ouarzazate — has no equal anywhere I have been. It is something else. Something that happens before thought, before words. A feeling that wraps around me as soon as I arrive, and never leaves me completely, even when I go away again.",
+    "This book was born from that question. And I found the answer — not by philosophising in a vacuum, but by truly looking at what my land has given me since childhood. By remembering. By listening to the old women. By carrying, once, the palm tree on my own body.",
+    {
+     "inter": "Topophilia, or the love of a place"
+    },
+    "The geographer Yi-Fu Tuan gave this feeling a name: topophilia — literally, the love of a place. But that word, however accurate, stays on the outside. It describes the feeling without explaining why it exists, or why it is so hard to find again anywhere else.",
+    "Here is what I understood: what I love in Tamazirt is not a backdrop. It is a relationship — between my body and this particular earth, between my memory and these particular lanes, between my childhood and these particular gestures that I watched, then made, then passed on.",
+    "The places I have travelled to can offer me comfort. They cannot offer me a childhood I already lived there. They cannot offer me a grandfather who watched me grow up in their lanes. They cannot offer me a ritual that generations before me repeated, on exactly the same dates, in the same earthen houses.",
+    "The love of a place is not a feeling you choose. It is a debt you carry — the debt of what a place gave you before you even knew its name.",
+    {
+     "inter": "A land that demands"
+    },
+    "There is one thing I notice every time I compare: the comfortable places I have travelled to are, precisely, comfortable — mild climates, well-planned infrastructure, an easy life. You live there without effort, almost without any real contact with the elements.",
+    "Tamazirt is a land that demands: the cold of winter nights that can drop below zero in the mountains, the summer heat that climbs past 37 degrees, the desert wind, the Chergui, that carries the sand. A land that forgives nothing — and perhaps that is exactly why you never forget it.",
+    "When a land asks something of you — courage, adaptation, endurance — it becomes part of you. It has shaped you. A gentle land lets you pass without leaving a mark. Perhaps that is the first truth of this book: we do not love a place because it is easy. We love a place because it made us.",
+    {
+     "inter": "Carrying your roots without naming them"
+    },
+    "For a long time I believed I had to choose. Either I was someone from Tamazirt — and then my life elsewhere was a betrayal, or a parenthesis — or I was someone living his life, travelling, moving forward — and then Tamazirt became a childhood memory, sweet but behind me.",
+    "But it is not a choice to be made. I am both at once, and I always have been. What I was missing was not going back to live in Tamazirt. It was simply recognising what Tamazirt had given me — not as a memory you look at fondly from afar, but as a part of me, active and present, that I carry with me “out of Tamazirt”.",
+    "To understand what I carry, I first had to understand where it comes from — not only the place, the earth, the climate, the geography, but also what this land has shaped over centuries: a tree, a ritual, a living memory.",
+    "That is the journey this book offers: from the land to the palm tree, from the palm tree to the ritual, from the ritual to a man — my grandfather, Baba — who one day watched me become, for a day, the land itself.",
+    "Whoever says Tamazirt says Zaouiat Ouzdine."
+   ]
+  },
+  {
+   "surtitre": "CHAPTER II",
+   "titre": "TAMAZIRT — ZAOUIAT OUZDINE",
+   "paragraphes": [
+    {
+     "inter": "Between the mountain and the desert"
+    },
+    "Zaouiat Ouzdine lies in the south of Morocco, in the Drâa-Tafilalet region — Asammer in Tamazight, the South-East — on that invisible line where two worlds meet. To the north, the peaks of the High Atlas, sometimes snow-capped in winter. To the south, the first gates of the desert.",
+    "Between the two — a semi-arid land, red, carved by the wadis.",
+    "Latitude 30.5641667, longitude -6.6422222. Coordinates that mean nothing to anyone — except to those who know what lies behind them: a land that forgives nothing, as we saw in the first chapter, and which nevertheless gave birth to one of the most alive oases in the region. It is not a land you cross by chance.",
+    {
+     "img": "img/p011-1.jpg",
+     "l": 429,
+     "h": 411
+    },
+    {
+     "img": "img/p011-2.jpg",
+     "l": 881,
+     "h": 407
+    },
+    "People live here because they were born here, because generations before them survived here, and because — despite everything — it offers something few places offer: an oasis.",
+    {
+     "inter": "The palm grove"
+    },
+    "At the heart of this dryness, the palm grove of Zaouiat Ouzdine is a world of its own: a band of green and shade running along the wadi, where date palms rise above an understorey of olive, pomegranate and fig trees and small cultivated plots — barley, alfalfa, vegetables depending on the season.",
+    "The palms are not gathered in a single spot. They grow in all the fields of Ouzdine — the Igran — and especially around Tabhirt, in Fdalt, in Bourhamt and in Iqobba.",
+    "So the palm grove is not one place you visit. It is a fabric that spreads, in pockets, across the whole cultivated land of Tamazirt.",
+    "The fields (Igran) of Zaouiat Ouzdine: Fdalt, Bourhamt and Iqobba.",
+    "Here, nothing grows without water, and water is a matter of survival in the most literal sense — the region once went seven years without rain, and during that time a large part of the palms died of thirst. The palm grove is not a gift acquired once and for all. It is a fragile balance, kept alive by irrigation systems the inhabitants have managed for generations — and it can tip over in a few years of drought.",
+    "And at the centre of it all — the date palm. The tree that literally structures life in Tamazirt.",
+    {
+     "inter": "The palm tree, a whole civilisation"
+    },
+    "For someone who has never lived near a palm grove, the date palm is one tree among others — perhaps even a tourist symbol, a postcard picture.",
+    "In Tamazirt, the palm is none of that. It is living infrastructure. The dates feed people; the fronds and fibres are used to make baskets, ties, ropes and fences. The trunk fibres, the lif, are used for plaiting and binding. The palm’s shade protects the crops growing beneath it from the crushing heat. And the rhythm of the palm’s seasons — pollination, the growth of the bunches, the date harvest — sets part of the community’s farming calendar.",
+    "The palm is not just present in the lives of the people of Zaouiat Ouzdine; it runs through them, from birth to death. You are born in the shade of a palm planted by a grandfather. You use its fronds and fibres every day. You eat its fruit. And — as we are about to discover — once a year, you become the palm tree itself.",
+    {
+     "inter": "Tamazirt, a word that says everything"
+    },
+    "In this book the word Tamazirt comes back again and again. It is not simply a synonym for “village” or “homeland”. It is a word that carries the idea of territory, of community, of belonging — a word that means both the land and the people who live on it, as if the two could not be separated.",
+    "Whoever says Tamazirt says Zaouiat Ouzdine, and whoever says Zaouiat Ouzdine says this red earth between the Atlas and the desert, this palm grove patiently irrigated for centuries, this demanding climate, and this community which — as we will see in the chapters that follow — has built around the palm tree one of the richest and most alive rituals of southern Morocco: Taâchourt.",
+    "It is this land — this one exactly, and no other — that shaped me. It is in its lanes that I ran as a child. It is in its palm grove that, one day, I carried the palm tree on my own body for the first time — although my grandfather, the night before, had advised me not to, out of fear for me. And it is this land that I carry, wherever I go."
+   ]
+  },
+  {
+   "surtitre": "CHAPTER III",
+   "titre": "THE PALM TREE",
+   "paragraphes": [
+    {
+     "inter": "A tree you don’t look at — you live it"
+    },
+    "When you grow up elsewhere, the palm tree is a picture: a silhouette on a postcard, a symbol of the exotic, sometimes just a piece of urban decoration planted along an avenue. Nobody stops to really look at it. In Ouzdine it is the opposite. The palm is never looked at as an outside object, because you never see it from the outside. You grow up inside it.",
+    "The palm is there before you are born, it will be there after you leave, and in between it quietly accompanies almost every gesture of daily life. It is this complete familiarity that makes it so hard for someone from Ouzdine to explain the palm tree to an outsider.",
+    "How do you explain the air you breathe?",
+    {
+     "inter": "What the palm gives"
+    },
+    "The date palm gives its fruit — dates, which feed, keep and are shared. But reducing the palm to its dates would be to miss what matters most.",
+    {
+     "img": "img/p014-1.jpg",
+     "l": 605,
+     "h": 807
+    },
+    {
+     "img": "img/p014-2.jpg",
+     "l": 605,
+     "h": 807
+    },
+    "Every part of the tree has a use. The fronds — green, fresh, cut at the right moment — are used for plaiting, binding and making ties of surprising strength.",
+    "The trunk fibres, the lif, form a dense, almost textile material found everywhere — in baskets, in ropes and, as we will discover in the next chapter, in the most important costumes of the year.",
+    "The spathes — those large sheaths that protect the flowers before they open — have a shape and texture that make them natural materials for building and craft, both sturdy and light.",
+    "And the palm’s shade — so often forgotten — is perhaps its most everyday gift. Under that shade, in a land where the sun can be an enemy, other crops can survive. The palm protects what grows beneath it.",
+    {
+     "inter": "A material, not a symbol"
+    },
+    "There is an essential difference between a symbol and a material. A symbol is something you look at, depict, commemorate. A material is something you work, cut, plait and wear. The palm tree of Ouzdine is not a symbol of local Amazigh identity — it is that identity, in the most concrete sense. Not an idea you have of yourself, but a material in your hands, known by touch, by smell, by weight.",
+    "It is this very material that, once a year, will cover an entire human body — from the feet to the top of the head. Not as a symbol, not as a theatre costume, but as a second skin, made of the same material that fed, sheltered and accompanied the community all year long.",
+    {
+     "inter": "Towards Taâchourt"
+    },
+    "Everything we have just described — the fronds, the lif, the spathes, the shade, the fragility of water, the constant work the palm grove demands — all of it converges on one precise moment of the year. A moment when the relationship between man and palm is no longer content just to be useful. It becomes ritual, collective and deeply philosophical.",
+    "That moment is called Taâchourt. And that is where this book will now take us — to the first day of Muharram, in the fields of Ouzdine, where men are already beginning to prepare what will cover the bodies of their children."
+   ]
+  },
+  {
+   "surtitre": "CHAPTER IV",
+   "titre": "TAÂCHOURT",
+   "paragraphes": [
+    {
+     "inter": "Nine days, one night, and the morning after"
+    },
+    "Taâchourt begins on the first day of Muharram and ends on the tenth. But in Ouzdine, nobody calls it Ashura in everyday speech. People say Taâchourt. And it is not a one-day festival: it is a complete ten-day cycle, built with a precision that no institution has ever written down on paper, handed on only through practice, through physical presence, through bodies repeating the same gestures every year for generations.",
+    "This chapter tells that cycle in the exact order in which it unfolds in Zaouiat Ouzdine — from the first day of Muharram, when the youngest children begin to wear Boukhou, to the final night of Ahwach, ten days later. Along the way we will meet characters, objects, gestures and unwritten rules, each carrying a meaning that goes far beyond what you see at first glance.",
+    {
+     "img": "img/p017-1.jpg",
+     "l": 450,
+     "h": 922
+    },
+    {
+     "img": "img/p017-2.jpg",
+     "l": 692,
+     "h": 922
+    },
+    {
+     "inter": "From the first day to the ninth — a progression by age"
+    },
+    "Before talking about the ninth day — Taâchourt itself, the most important day — we need to understand what happens during the eight days before it, because nothing in this cycle is improvised.",
+    "From the first to the ninth day of Muharram, it is the Id-Boukhou — the plural of Boukhou — who appear in the lanes of Ouzdine, one day after another, in a precise progression organised by age. On the first day, for example, children of about seven are allowed to wear the costume. On the second day, the nine-year-olds. And so on, day after day, until the ninth day of Muharram — Taâchourt — when the oldest young men of the village wear Boukhou.",
+    "This progression is written down nowhere — in no register, in no village charter. And yet everyone knows it, without exception.",
+    "A five-year-old has been watching the older ones for years — his brother, his cousins, the neighbours’ sons — and he knows, without anyone ever telling him outright, that his turn will come. He waits. And when his day finally arrives, at seven, he wears for the first time, on his own body, the very material of his land.",
+    "During those first eight days, several Boukhou may appear in the village at the same time — as many children of that day’s age as want to wear the costume. There is no limit and no selection. Only on the ninth day — Taâchourt — do things change radically, as we will see.",
+    {
+     "inter": "Awtm — where the costume’s material comes from"
+    },
+    "Boukhou’s costume — called the Lfdam — is not cut from just any palm picked at random in the grove.",
+    {
+     "img": "img/p018-1.jpg",
+     "l": 906,
+     "h": 680
+    },
+    "The date palm is a dioecious plant: there are male trees and female trees. The female tree — Tafrukht — bears the dates and feeds the community. The male tree — Awtm — produces only the pollen needed to pollinate the female palms.",
+    "Most often the Lfdam is cut from an Awtm. But sometimes it comes from a Tafrukht. This detail, which may seem technical, says something important: the costume comes from the palm grove itself, in all its diversity — male and female, like the community it is about to cover.",
+    {
+     "inter": "Six in the morning, at Tabhirt"
+    },
+    "On the morning of the ninth day of Muharram, everything begins at Tabhirt, a spot at the edge of the palm grove, next to the mosque. It is six o’clock. The sun is barely rising over Ouzdine, and already they are there: men, young men, children. Not every inhabitant — but many. Sitting on the red earth, under the palms, surrounded by cut fronds, fibres and slabs of spathe.",
+    "Nobody received an invitation. Nobody held a meeting the night before to share out the tasks. And yet everyone knows exactly what to do that morning. Some cut the parts of the Lfdam from the Awtm. Others prepare the ties — long, fresh green stems cut into small, even pieces that will be used to bind everything. The children plait palm leaves, sitting on the ground, focused, almost silent, their hands already skilful despite their age.",
+    "Many of the children plaiting at Tabhirt will wear Boukhou for the first time in two or three years, when their age comes. They may not yet know it consciously, but their hands are already learning what they will need to know later. Nobody formally teaches them the technique. They are simply there, every year, sitting in the same place, and their hands remember what their eyes have watched for years.",
+    "Higher up, on the bank overlooking Tabhirt, the older men sit and watch what is happening below. They do not work with their hands that morning — their hands did this work decades ago.",
+    {
+     "img": "img/p019-1.jpg",
+     "l": 908,
+     "h": 1210
+    },
+    {
+     "img": "img/p019-3.jpg",
+     "l": 225,
+     "h": 225
+    },
+    "But their silent presence oversees everything that unfolds before them. If there is a hesitation, a question about how to tie a piece, it is to them that people turn.",
+    "Three generations, gathered in the same place at the same hour, each doing what it knows how to do — children plaiting, young men cutting and binding, elders overseeing — without a single voice having to give a single order. It may be the most silently organised scene in all of Tamazirt.",
+    {
+     "img": "img/p019-2.jpg",
+     "l": 820,
+     "h": 615
+    },
+    {
+     "inter": "Boukhou"
+    },
+    {
+     "inter": "The Lfdam — dressing a body in palm"
+    },
+    "Once assembled, the Lfdam covers the whole body, from head to foot. Each part has a name, a precise origin in the palm tree, and a set place on the body.",
+    "The body is first wrapped in lif — the dense brown fibres that grow at the base of the trunk, around the point where the fronds meet the tree. They form a kind of second skin, laid directly on human skin, dense, almost like fur.",
+    "Over the lif, large slabs of spathe — the woody sheath that protected the date bunches before they opened, pale beige and stiff — are arranged like natural armour on the chest, back, shoulders and arms. They overlap like scales, some larger for the torso, others cut more finely for the joints.",
+    {
+     "img": "img/p020-1.jpg",
+     "l": 1050,
+     "h": 1400
+    },
+    {
+     "img": "img/p020-2.jpg",
+     "l": 768,
+     "h": 1024
+    },
+    "Everything is fastened with ties of fresh palm, still green — cut that same morning at Tabhirt. No bought rope, no factory string, no metal. The tree fastens itself onto the body of the child or young man who wears it, knot after knot, by hands that have repeated this gesture since childhood.",
+    {
+     "inter": "Tichichit and the olive tree"
+    },
+    "On the head, a crown plaited from palm, fine and strong, circles the forehead. And above it, fixed to the crown, the Tichichit: a large spathe rising towards the sky like a horn, sometimes joined by a second one, and at the top, fresh green olive branches mingled with the palm.",
+    "The olive is not a trivial detail added for decoration.",
+    "In Amazigh culture it carries baraka — blessing. The palm feeds the body and structures the material life of Tamazirt. The olive, placed right at the top, on the head, blesses what this body is about to become during Taâchourt.",
+    "The bottom of the costume is the earth, the roots, the work. The top is the blessing that crowns it all.",
+    "The face disappears completely under the lif. Boukhou no longer has a human face — he becomes anonymous, indistinct. He is no longer so-and-so, son of such-and-such a family, recognisable in the lane. He is Boukhou. The costume erases the individual so that something else can appear through him: the land itself, standing upright, walking through the lanes of Ouzdine under the gaze of the whole village.",
+    "In one hand Boukhou holds a palm staff — a plant sceptre carved from a stiff frond. This staff is not a decorative accessory: it is the instrument of the fertility rite played out all day long on Taâchourt in the lanes of Tamazirt, which we will now describe.",
+    {
+     "inter": "The staff, the girls, and the old women in on the game"
+    },
+    "While Boukhou goes from house to house, no young girl is allowed to be outside her home. They all watch from the roof terraces — Taduli — of the old houses of Tamazirt: up high, out of reach, but in plain view of the lane. And Boukhou’s aim, with his palm staff, is precisely to reach them and tap them lightly with it — a gesture of fertility, never of violence, handed down for generations.",
+    {
+     "img": "img/p021-1.jpg",
+     "l": 768,
+     "h": 1024
+    },
+    "This is where an essential and often forgotten character of Taâchourt steps in: the old woman of the house. It often happens that a grandmother, standing at her window or on her doorstep, points Boukhou herself to where her granddaughter or daughter is hiding, laughing and teasing her gently — “She’s there, behind the wall, go on!” The old woman becomes an accomplice in the game, steers Boukhou towards his target, and laughs to see the girl surprised and chased. It is one of the most awaited scenes of the day: the grandmother handing over her own granddaughter to the game, amid the laughter of the whole neighbourhood.",
+    {
+     "inter": "Permission to enter — open doors and climbed walls"
+    },
+    "The rule is simple and precise: Boukhou may enter a house if its door has been left open — which, in Tamazirt, counts as tacit permission — or if he can climb the outer wall himself and jump down into the courtyard.",
+    "It is this second possibility that gives the day its most physical and spectacular side.",
+    {
+     "img": "img/p022-1.jpg",
+     "l": 762,
+     "h": 1016
+    },
+    {
+     "img": "img/p022-2.jpg",
+     "l": 762,
+     "h": 1016
+    },
+    {
+     "img": "img/p022-3.jpg",
+     "l": 908,
+     "h": 1210
+    },
+    "The traditional lanes of Tamazirt, called Tissoukin in Tamazight, are narrow and winding, lined with rammed-earth walls that are not always very high. Weighed down by the whole Lfdam, Boukhou sometimes has to leap from one lane to another, climb a wall to reach a closed courtyard, or slip through a passage only he knows to reach a house that thought it was safe.",
+    {
+     "img": "img/p022-4.jpg",
+     "l": 762,
+     "h": 1016
+    },
+    "It is exactly these very real escapades that the mothers and grandmothers of Tamazirt still tell their children and grandchildren today: such-and-such a Boukhou, in such-and-such a year, who jumped from one house to another in Tasoukt (for example Ntghrmt or Nlhart) to surprise a whole household that believed itself protected. These stories, passed on by word of mouth from generation to generation, give each Boukhou a reputation — almost a personal legend — that circulates long after Taâchourt is over.",
+    {
+     "inter": "On the day of Taâchourt, only two Boukhou"
+    },
+    "During the first eight days, any child of the right age may wear Boukhou — there can be several in the lanes at once, with no limit or particular selection. But on the ninth day, the day of Taâchourt itself, it is radically different. The young men and men of Tamazirt gather at Tabhirt and choose exactly two people to wear Boukhou that day. So that they can be told apart from a distance in the lanes, their costumes differ slightly at the head: one wears two Tichichit (Boukhou Bosnat) rising like two horns, the other wears only one (Boukhou Boyatt), standing straight up.",
+    {
+     "img": "img/p023-1.jpg",
+     "l": 600,
+     "h": 450
+    },
+    "Once ready, the two Boukhou set off from Tabhirt in opposite directions. One begins his round with the houses in Lhart, the other with those in Tighrmt. Each then moves on, house after house, gradually closing in on the centre of Tamazirt, Imin Tgzirt.",
+    "It is a sacred geography of perfect simplicity: two Boukhou, two opposite directions, one village between them. When they finally meet in the centre at the end of their route, the whole of Tamazirt has been covered, without a single house forgotten — large or modest, close to the centre or isolated on the edge.",
+    "Each Boukhou is accompanied by a steward, a young man in charge of carrying the collection and noting what each family gives — money, food — as the walk goes on, house after house.",
+    {
+     "inter": "Afkkir"
+    },
+    "While the two Boukhou cross the lanes under the Ouzdine sun, another character is also getting ready at Tabhirt. But he is not made of palm.",
+    "He wears a traditional Amazigh burnous — the Aselham — white or red depending on the year and the wearer: old, worn, weathered by the seasons. On his face, a mask carved from palm wood, the Taqnrift, inherited from earlier generations and passed from wearer to wearer — not remade every year like Boukhou’s Lfdam, but kept, year after year, like a family heirloom. On his forehead, the Takrzit, a band wrapped around the head. On his feet, old slippers — Idoukan — of marked leather, worn down by years of walking the same lanes.",
+    {
+     "img": "img/p024-4.jpg",
+     "l": 465,
+     "h": 620
+    },
+    {
+     "img": "img/p024-5.jpg",
+     "l": 432,
+     "h": 576
+    },
+    {
+     "img": "img/p024-3.jpg",
+     "l": 432,
+     "h": 768
+    },
+    "His name is Afkkir. And for the length of Taâchourt, he is the grandfather of every inhabitant of Tamazirt — without exception, whatever their family.",
+    {
+     "img": "img/p024-1.jpg",
+     "l": 820,
+     "h": 615
+    },
+    {
+     "img": "img/p024-2.jpg",
+     "l": 465,
+     "h": 620
+    },
+    {
+     "img": "img/p025-3.jpg",
+     "l": 480,
+     "h": 640
+    },
+    {
+     "inter": "Issafarn — baraka for sale"
+    },
+    "Around Afkkir’s neck hangs a necklace of small green cubes. These are the Issafarn — literally “the medicines”, or what carries baraka. The village men prepare them at Tabhirt that same morning: an aloe vera leaf, cut with a knife into even pieces, then threaded onto long stems of fresh palm to make a necklace.",
+    {
+     "img": "img/p025-2.jpg",
+     "l": 480,
+     "h": 640
+    },
+    {
+     "img": "img/p025-1.jpg",
+     "l": 480,
+     "h": 640
+    },
+    "Aloe vera does not grow in this region by chance. It is a plant that survives the crushing summer heat and long droughts, and that naturally soothes sunburn. It is the plant of endurance and healing — exactly what this land demands of those who live on it.",
+    "Every family that buys a piece of Issafar from Afkkir receives with it something more than the plant itself: symbolically, it receives the grandfather’s baraka.",
+    "The money raised from this sale joins the day’s general collection, but the gesture itself — buying an Issafar — is above all a sign of attachment to the figure of Afkkir and to what he stands for.",
+    {
+     "inter": "“Oooh Aicha Mohammed!” — Afkkir in the lanes"
+    },
+    "From the moment he leaves Tabhirt, Afkkir is followed by a large part of the people of Tamazirt — men, young men, children — who form a long procession behind him in Ahwach, singing and walking to his rhythm. He moves slowly, as befits an old man, from house to house, never in a hurry.",
+    "In front of each house he stops and calls out the name of the woman who lives there — always together with her father’s name, in the Amazigh custom of naming a person by their lineage. “Oooooh Aicha Mohammed! Aicha Mohammed! Have you forgotten your grandfather? A whole year without asking after me! Am I not dear to you? Are you cursed, to forget me like this? Speak, come on, speak! Come and buy some Issafarn from me!”",
+    "And sometimes, to push the mood of laughter and collective daring even higher, Afkkir asks an old woman to come and take out something that has supposedly fallen into his eye: “Acht aggn mmayin drn gh tit acht!” As soon as she comes close, trusting, he spits at her, saying: “That’s your punishment for not asking after your grandfather!” Every old woman in Tamazirt knows this trap — which is exactly why they run off as soon as Afkkir calls them over to look at his eye.",
+    {
+     "img": "img/p026-1.jpg",
+     "l": 615,
+     "h": 461
+    },
+    "This race of old women down the lane, in front of everyone laughing, is one of the funniest moments of the whole day of Taâchourt.",
+    "In those moments the years literally disappear. A woman of sixty or seventy runs like a child to escape the mischievous grandfather, and all of Tamazirt laughs together, one single laugh that wipes away, for a few seconds, every hierarchy of age and status.",
+    {
+     "inter": "Talghmt — when Boukhou carries Afkkir"
+    },
+    "At some point in the day — when the path of one of the two Boukhou crosses Afkkir’s, somewhere near the centre of Tamazirt — comes a moment everyone is waiting for: the Talghmt. Boukhou grabs Afkkir, puts him on his back, and starts running with him down the lane.",
+    "The young carries the old. The new strength, dressed in palm, carries the old memory, dressed in wool and wood. They run like this for a while, in front of the old women sitting on the stones along the lane, who watch the scene laughing — and sometimes Boukhou, carried away by his run, ends up falling with Afkkir right in front of them. All of this happens without the slightest violence, in an atmosphere of pure joy, like a game everyone knows and looks forward to every year.",
+    {
+     "img": "img/p027-1.jpg",
+     "l": 525,
+     "h": 402
+    },
+    {
+     "img": "img/p027-2.jpg",
+     "l": 468,
+     "h": 832
+    },
+    {
+     "inter": "Water — the moment all of Tamazirt becomes one"
+    },
+    "At a certain moment of the day — when Afkkir is nearing the centre of Tamazirt and Talghmt has just taken place — something changes in the general mood.",
+    "Every door opens. Even the girls and women, who until then were watching from the terraces or staying indoors, come out into the lanes. This is when the water game begins.",
+    "The water comes from the wells of Tamazirt — water from the depths of this semi-arid land, seeped down from the High Atlas, which has made its way through the rock to rise up here. And this precious water, saved all the rest of the year, suddenly flies from hand to hand, from one generation to the next, with no distinction of rank, age or gender.",
+    "A little girl pours water over an old man walking by. A woman drenches a young man who wasn’t expecting it. A man soaks anyone who crosses his path. Nobody is spared, and nobody complains.",
+    {
+     "img": "img/p028-1.jpg",
+     "l": 410,
+     "h": 728
+    },
+    "This particular moment follows a rule that all of Tamazirt respects strictly: outsiders do not enter the village during this time. What happens that day, in this collective intimacy, belongs only to those who share this land, this water and this common memory. An outside eye cannot understand the meaning of what it sees — it can only judge it, out of context, as a scene of disorder. And that outside judgement, ill-informed, is exactly what can kill a tradition in a single generation if it is left too exposed.",
+    "And in this joyful chaos of water, laughter and shouting, the young men see the girls of Tamazirt — freely, in broad daylight, in their own village, at a moment when the usual modesty relaxes without ever disappearing completely. In the Amazigh culture of this region, people traditionally prefer to marry someone from the same Tamazirt: you then marry not only a person, but the same land, the same well water, the same memory of Boukhou and Afkkir. And several marriages in Ouzdine, still told today by the families concerned, began precisely in a wet lane on the day of Taâchourt, when a young man truly saw, for the first time, a girl he had known since childhood without ever looking at her that way.",
+    {
+     "inter": "Tin-Idds and Imnsi n’Ukhnchouch — crossing into the night"
+    },
+    "On the evening of the ninth day — the evening of Taâchourt itself — once Boukhou’s and Afkkir’s day is over, the whole community gathers to pray the Isha prayer together. This collective prayer has a name in Tamazight: Tin-Idds. It is a moment of passage: the noise, bustle and laughter of the day give way, for a moment, to the silence of the evening and to reflection, before the night takes up its own rituals.",
+    "After the prayer comes dinner — Imnsi n’Ukhnchouch, literally Akhnchouch’s dinner, named after the night character we are about to meet. All the young men and men of Tamazirt gather at the home of a family that has agreed to host the occasion that year. Couscous — Sekssou — is served in small groups around a shared dish; this circle around the dish is called Tighimit in Tamazight. Each Tighimit brings together a handful of men, sitting side by side, sharing the same dish, in the warmth of this special night of the year.",
+    "And every year, in the days before, the old women of Tamazirt ask the same question, with the same urgency in their voices, in their particular Amazigh accent of Ouzdine: “Mayskrn imnsi n’ukhnchouch?” — “Which family is hosting Akhnchouch’s dinner this year?” That sentence, repeated every year by the same old voices, is the simplest proof that the tradition is awaited, wanted, never questioned in its very existence. Nobody in Tamazirt wonders whether Akhnchouch’s dinner will take place this year — the only question asked, passed from house to house, is where.",
+    {
+     "img": "img/p029-1.jpg",
+     "l": 203,
+     "h": 248
+    },
+    {
+     "img": "img/p029-2.jpg",
+     "l": 864,
+     "h": 648
+    },
+    {
+     "inter": "Akhnchouch — the night of Tamazirt"
+    },
+    "After dinner, the men and young men go down to the mosque. It is from there, and not from Tabhirt, that everything begins for the night. Two young men are chosen to carry Akhnchouch — the Boukhou of the night.",
+    "Their costume is no longer made of palm. It is made of a Lahml n’Ibradan — an old traditional Amazigh rug, hand-woven for generations, with many-coloured stripes. The rug is held up between the two young men, forming a kind of open tent between them.",
+    "On their heads, the same Tichichit as the daytime Boukhou, made the same way. In their hands, a long staff of pomegranate wood — no longer of palm.",
+    "Carrying Akhnchouch is a physical exercise of a particular difficulty, different from that of the daytime Boukhou. The two bearers are bound by the same rug held up high, and they have to run together, perfectly in step — if one loses his balance, the other falls with him, automatically, since they are tied to the same piece of cloth.",
+    "That is why they take turns: as soon as a pair is tired, they pass the rug to two other young men, who take over immediately. Over a single night of Taâchourt, more than twenty different pairs carry Akhnchouch, each for a while.",
+    {
+     "inter": "The horn (Lmahboul) and Ait Sendouq"
+    },
+    "Akhnchouch never moves alone. A separate team called Ait Sendouq — literally “the people of the box” — accompanies him through the lanes. This team has four or five people at most, whose role is to collect what each family gives, house by house, and keep it safe in a box, the Sendouq. In fact it is Akhnchouch himself who guards the box: if anyone tries to steal from the Sendouq, the two rug bearers catch him and beat him on the spot — although, in practice, almost nobody ever dares to try.",
+    "One member of Ait Sendouq carries an old horn or trumpet, inherited from the ancestors, similar in shape to those carried by some Nordic peoples. When he blows it, the sound can be heard tens of metres away — a sound that goes through the earthen walls, gets into the houses, and wakes even those already asleep. And as soon as that particular sound is heard anywhere in Tamazirt, everyone knows at once: Akhnchouch is coming.",
+    "Before anything starts, as soon as the first two bearers are ready beside the mosque, the man with the horn announces loudly: “Aaaaaaakhnchouch Abertattach!” That cry already warns all the young men, all the men, the whole community in the lanes — and many, hearing it, already start to move carefully away.",
+    "Then, in front of each house, the horn sounds again and the same words are shouted over and over: “Aaaaaaakhnchouch Abertattach! Aaaaaakhnchouch Abertattach! Oooh Aicha Mohammed!” — until the grandmother or mother of the household comes out and gives Ait Sendouq whatever she wishes to give.",
+    {
+     "inter": "Ait Bismillah"
+    },
+    "Anyone who gets too close to Akhnchouch while he is chasing someone down the lane finds himself wrapped in the rug and struck with the pomegranate staff. That is precisely why no real photograph of Akhnchouch in full action exists — nobody dares get close enough, and whoever tries usually comes away with a few blows of the staff rather than a good picture.",
+    {
+     "img": "img/p030-1.jpg",
+     "l": 582,
+     "h": 403
+    },
+    "The old women of Tamazirt have always said that Akhnchouch moves through the dark like the djinns — whom people call, as a precaution, Ait Bismillah, a protective formula spoken when mentioning these beings so as not to draw them near.",
+    {
+     "inter": "Families with a wedding that year"
+    },
+    "There is a special rule for families in which someone married between the previous Taâchourt and this year’s. These families must give a bigger contribution than the others: forty eggs, a whole leg of lamb, and the Takhnchoucht — the front part of the animal’s head, considered the noblest piece.",
+    "However, because of the general rise in the cost of living in recent years, the Id-Boukhou committee has accepted an alternative: if a family cannot afford the eggs and the leg of lamb, it may give two hundred dirhams instead. For the other families, those without a wedding that year, the rule is what it has always been: everyone gives what they want and what they can, with no imposed minimum and no judgement.",
+    {
+     "img": "img/p031-1.jpg",
+     "l": 786,
+     "h": 896
+    },
+    {
+     "img": "img/p031-2.jpg",
+     "l": 360,
+     "h": 270
+    },
+    {
+     "inter": "Lmaâruf n’Idboukhou — the meal of all Tamazirt"
+    },
+    "After the Asr prayer, everyone gathers to eat together. The men and young men meet on the side of the mosque; the women gather on the side of the Tigmmi n’Tqbilt. The couscous, made with what Tamazirt itself gave the day before, is eaten by all who gave, with no distinction between families according to what they were able to contribute.",
+    "This shared meal is called Lmaâruf n’Idboukhou. It may be the simplest and most complete moment of the whole Taâchourt cycle: the community feeds itself on what it produced and gave, collectively, without any outside hand stepping in at any stage — not to collect, not to cook, not to share out.",
+    {
+     "inter": "Ahwach — the body set free"
+    },
+    "On the night of the tenth day — the night of Ashura — the whole cycle closes with Ahwach. All night long, the men and young men of Tamazirt dance and sing together — in a circle or in lines, shoulder to shoulder, voices mingled, bodies moving to the beat of the bendir, in a procession that can last for hours.",
+    "The women, together with the men, young men and children who do not dance, sit around and watch. It is exactly the same arrangement as at the very start of the cycle, nine days earlier: the girls on the terraces, watching Boukhou run through the lanes. The visual loop closes exactly as it opened.",
+    "For ten days the body has worked at Tabhirt, carried the palm tree, run through the lanes under the sun, carried the grandfather on its back, run tied to another in the dark holding up a rug, eaten in small circles, and eaten together the next day.",
+    "On this last night, it dances. It is the final transformation of the whole cycle — and perhaps the most simply human one: after being in turn the land itself, then everyone’s grandfather, then a shape bursting out of the dark like a djinn, the body finally comes back to itself, and it sings.",
+    "The cycle begins with a seven-year-old child carrying the palm tree on his body for the first time. It ends, on the night of Ashura, with all the men dancing together under the stars of Tamazirt. In between — ten days during which a whole community reminded itself, without a single written word, who it is and where it comes from.",
+    {
+     "img": "img/p032-1.jpg",
+     "l": 906,
+     "h": 341
+    },
+    {
+     "img": "img/p032-2.jpg",
+     "l": 1210,
+     "h": 908
+    }
+   ]
+  },
+  {
+   "surtitre": "CHAPTER V",
+   "titre": "BABA",
+   "paragraphes": [
+    {
+     "img": "img/p034-1.jpg",
+     "l": 461,
+     "h": 615
+    },
+    {
+     "inter": "The night before"
+    },
+    "I was nervous. It was my turn to wear Boukhou for the first time, and everything described in the previous chapter — the weight of the Lfdam, the heat under the lif, the erased face, the lanes to cover — was no longer a story someone was telling me. It was something I was going to live, in my own body, the next day.",
+    "Baba — my grandfather; we always soften the letter B when we say it — spoke to me that day. He was afraid for me, and his fears were not idle worries. He was afraid I would suffocate under the lif, in that thick layer of fibres covering the whole face. He was afraid that, in the excitement of the moment, I would forget the real tiredness and difficulty of carrying, for hours, all those parts of palm gathered at Tabhirt.",
+    "But his greatest fear was about the eye. In the belief handed down for generations, there is something like the eye of envy — an evil eye that some people can carry within them, sometimes without even meaning to. The myth says that an old woman can, with a single glance of that eye, make a child fall and fall ill, without the slightest physical contact, without a single blow. So it was not only the crowd, the jostling or an accident he feared for me in the packed lanes of Tamazirt that day. It was something deeper, less visible — and that is exactly what made his fear so serious in my child’s eyes. He advised me not to wear Boukhou that year.",
+    "I don’t know whether he really thought I would listen. Maybe not. Maybe, as he said it, he already knew how much I wanted to wear that costume — a desire that was stronger, that day, than the fear he was trying to pass on to me.",
+    {
+     "inter": "The next morning"
+    },
+    "I went out as Boukhou. My face erased under the lif, like all those who had gone before me, like all those who would come after. And at one point, in a lane of Tamazirt, I found myself in front of him. Baba pretended not to recognise me. That is the silent rule of the costume — Boukhou has no face, no identity, and whoever meets him is supposed, in theory, not to know who is underneath. But of course he knew. He knew it was me, his grandson, who had gone out despite his advice the night before. Playing along, he asked me: “Who are you?”",
+    "Boukhou does not speak — that is another silent rule of the costume. My friends around me were smiling, knowing exactly what was going on. And he smiled too. Then he gave me fifty dirhams.",
+    {
+     "inter": "What those fifty dirhams meant"
+    },
+    "It wasn’t fifty dirhams. Or rather: it wasn’t only that.",
+    "Without a word — since Boukhou does not speak, and he himself was playing the one who does not recognise — Baba had just told me something like: I know it’s you. I know you didn’t follow my advice. And I’m proud of you for it. Today you are carrying our land, in front of me.",
+    "That is exactly the structure of transmission described in the previous chapters — knowledge and belonging that never pass through direct explanation, but always through the gesture, the game, the repeated ritual.",
+    "Baba did not give me a speech about the importance of Boukhou, about what it stood for, about why I should be proud to have worn that costume. He just looked at me, smiled, and gave me a coin.",
+    "Perhaps that, deep down, is the truest definition of transmission: what is given without a word, and yet is understood completely.",
+    {
+     "inter": "Now, beneath the earth"
+    },
+    "Years later — in 2023 — Baba left us. He now rests beneath the earth of Zaouiat Ouzdine — the same red earth that fed the palm from which the Lfdam is made, the same earth I carry with me every time I come back.",
+    "It was from that moment, his death, that the question opening this book really began to work on me: why Tamazirt, and not somewhere else? Why is it that nowhere else do I feel what I feel when I arrive in Tamazirt? After everything we have been through together in this book — the land, the palm tree, Taâchourt, Boukhou, Afkkir, the water, the night, the shared couscous, the Ahwach — I believe I finally have the full answer.",
+    "What I am looking for in Ouzdine is not a landscape, nor even a tradition as such. It is the place where Baba still exists. Not only in my memory — that I could have anywhere. But in the earth itself, in the palm that keeps growing, in every seven-year-old wearing Boukhou for the first time this year, exactly as I did, that day he looked at me without recognising me.",
+    "As long as Taâchourt goes on in Ouzdine, as long as the Lfdam is cut from an Awtm every year at Tabhirt, as long as a child plaits a palm frond without yet knowing he will become Boukhou in two years — Baba has not completely gone. He is in the gesture that carries on. He is in the fifty-dirham coin that someone else, elsewhere in the village, may be giving this year to his own grandson."
+   ]
+  },
+  {
+   "surtitre": "CHAPTER VI",
+   "titre": "WHY I WROTE THIS BOOK",
+   "paragraphes": [
+    "If you have come this far, you have crossed with me a land, a tree, ten days of a festival few people outside Ouzdine know, and the memory of a man you never met. To finish, I want to explain simply why I wanted to write all this.",
+    {
+     "inter": "The philosophical side"
+    },
+    "This book starts from a question many people ask themselves without ever putting it clearly: why does one particular place, and not another, stir in us a feeling that no comfort, no success, no other landscape can reproduce? It took me a long time to understand that it is not a question of nostalgia. It is a question of origin. A place that shaped us as children keeps working in us, silently, even when we no longer live there. It is not a feeling we choose. It is a debt we carry — the debt of what a place gave us before we even knew its name.",
+    "Understanding this freed me from a false choice I had been carrying without knowing it: believing that you had to be either a man of Ouzdine or someone living his life elsewhere, and that the two could not coexist without contradicting each other. This book is the proof, for myself as much as for whoever reads it, that you can be both at once, without being torn apart — as long as you clearly name what you carry.",
+    {
+     "inter": "The social side"
+    },
+    "What struck me most in telling the story of Taâchourt was realising how far a community can organise, care for and pass itself on, without any outside institution. Nobody in Ouzdine needs a written document to know who wears Boukhou at what age, how the collection is shared out, or who cooks the couscous the next day. All of it flows through practice, through presence, through the example repeated every year.",
+    "In a world where almost everything goes through regulations, apps and forms, I felt it mattered to show that whole social systems still exist — the Taâchourt collection, its redistribution to the village association or to families, the meal shared by all — that work only because a community decided, generations ago, to keep doing them together.",
+    {
+     "inter": "The cultural side"
+    },
+    "Boukhou, Afkkir, Akhnchouch, Tabhirt, the Issafarn, the Talghmt — these words and practices exist, as far as I know, in no book and in no easily accessible document. They live only in the oral memory of the people of Zaouiat Ouzdine, passed from one generation to the next through practice more than through storytelling.",
+    "A culture that is never written down runs a real risk: that its memory depends entirely on the living people who still practise it. With this book I wanted to leave a written trace of what my Tamazirt does every year, with its own words in Tamazight, its own rules, its own stories — not to replace the living practice, which will always be richer than any text, but so that somewhere there exists a detailed testimony, in case the oral memory should one day grow weak.",
+    {
+     "inter": "What I hope"
+    },
+    "I did not write this book to convince anyone to love Ouzdine the way I love it. I simply wanted to show, through a precise and personal example, what a place of origin can mean when you take the time to really look at it: its earth, its trees, its rituals, its elders. If someone reading this book who comes from another Tamazirt, another village, another country, recognises themselves in this question — why do I feel this only there? — then this book will have done what it had to do. And if one day someone from Ouzdine, younger than me, reads this book and discovers details about Taâchourt they had never heard told this way, explained and linked together — then this book will also have done what it had to do.",
+    "Whoever says Tamazirt says Zaouiat Ouzdine. And whoever says Zaouiat Ouzdine now says, for anyone who has read this book, a land, a palm tree, ten days of the year, and a man who knew how to pass things on without ever needing to explain them."
+   ]
+  }
+ ]
+}

@@ -4,5 +4,19 @@
   "titre": "TAMAZIRT - L'homme et sa terre",
   "auteur": "Youssef Jehbali",
   "couverture": "img/p001-1.jpg"
+ },
+ {
+  "id": "tamazirt-en",
+  "titre": "TAMAZIRT - The Man and His Land",
+  "auteur": "Youssef Jehbali",
+  "langue": "en",
+  "couverture": "img/couverture.jpg"
+ },
+ {
+  "id": "tamazirt-ar",
+  "titre": "تَمَازِيرْتْ — الإنسان وأرضه",
+  "auteur": "يوسف جهبالي",
+  "langue": "ar",
+  "couverture": "img/couverture.jpg"
  }
 ]

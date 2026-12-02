@@ -4,7 +4,8 @@
     python outils/serveur.py        (ou double-clic sur lancer-site.bat)
 
 Ouvre http://localhost:8000. Tant qu'il tourne, chaque PDF copié dans a-publier/
-est converti en livre en quelques secondes : recharge la page iZRI.Idlissn pour le voir.
+est converti en livre en quelques secondes, et chaque PDF supprimé de pdf/ retire son livre :
+recharge la page iZRI.Idlissn pour le voir.
 """
 import functools, http.server, subprocess, sys, threading, time, webbrowser
 from pathlib import Path
@@ -17,15 +18,18 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
 def verifier_modules():
     try:
-        import pypdf, PIL  # noqa: F401
+        import pypdf, PIL, pdfplumber  # noqa: F401
     except ImportError:
-        print('Installation de pypdf et pillow (une seule fois)...', flush=True)
-        subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', 'pypdf', 'pillow'], check=False)
+        print('Installation de pypdf, pillow et pdfplumber (une seule fois)...', flush=True)
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet', 'pypdf', 'pillow', 'pdfplumber'], check=False)
 
 
 def veiller():
     while True:
         try:
+            retires = publier.synchroniser()            # PDF supprimé de pdf/ -> livre retiré du site
+            if retires:
+                print(f'\n>>> Retiré : {", ".join(retires)} — recharge http://localhost:{PORT}/idlissn.html\n', flush=True)
             pdfs = [p for p in publier.DEPOT.glob('*') if p.suffix.lower() == '.pdf']
             # attendre que la copie soit finie (fichier inchangé depuis 3 s)
             if pdfs and all(time.time() - p.stat().st_mtime > 3 for p in pdfs):

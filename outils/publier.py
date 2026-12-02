@@ -9,11 +9,16 @@ Pour chaque PDF de a-publier/ :
 
     python3 outils/publier.py              # convertit les PDF de a-publier/
     python3 outils/publier.py --refaire ID # reconvertit pdf/ID.pdf (ex. après avoir ajouté des bandeaux sur les yeux)
+    python3 outils/publier.py --retirer ID # retire le livre du site (liste, texte, images et PDF)
+
+Retirer un livre, encore plus simple : supprime son PDF dans pdf/ ; le livre disparaît du site
+(au prochain lancement de publier.py, ou tout de suite si outils/serveur.py tourne).
+Seuls les livres ajoutés depuis a-publier/ sont concernés (TAMAZIRT n'a pas de PDF dans pdf/ et reste).
 
 Sur ton ordinateur, outils/serveur.py le lance tout seul dès qu'un PDF arrive.
 C'est aussi ce que lance GitHub (.github/workflows/publier-livres.yml) à chaque push.
 """
-import json, os, re, subprocess, sys, unicodedata
+import json, os, re, shutil, subprocess, sys, unicodedata
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -21,9 +26,23 @@ AUTEUR = 'Youssef Jehbali'
 DEPOT, ARCHIVE, INDEX = RACINE / 'a-publier', RACINE / 'pdf', RACINE / 'livres' / 'index.json'
 
 
+AR_LATIN = dict(zip('ابتثجحخدذرزسشصضطظعغفقكلمنهويىةءأإآؤئ',
+                    ['a', 'b', 't', 'th', 'j', 'h', 'kh', 'd', 'dh', 'r', 'z', 's', 'sh', 's', 'd', 't', 'z', 'a', 'gh', 'f',
+                     'q', 'k', 'l', 'm', 'n', 'h', 'w', 'y', 'a', 'a', '', 'a', 'i', 'a', 'o', 'i']))
+
+
 def slug(t):
+    t = ''.join(AR_LATIN.get(c, c) for c in t)          # titre arabe -> lettres latines (ex. hkayat-mn-alatls)
     t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')[:60].strip('-') or 'livre'
+
+
+def lire_index():
+    return json.loads(INDEX.read_text('utf-8')) if INDEX.exists() else []
+
+
+def ecrire_index(livres):
+    INDEX.write_text(json.dumps(livres, ensure_ascii=False, indent=1), 'utf-8')
 
 
 def convertir(pdf, id_, titre, auteur):
@@ -31,6 +50,33 @@ def convertir(pdf, id_, titre, auteur):
     subprocess.run([sys.executable, str(RACINE / 'outils' / 'pdf_vers_livre.py'), str(pdf),
                     '--id', id_, '--titre', titre, '--auteur', auteur], check=True,
                    env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+    livres = lire_index()          # on note d'où vient le livre : supprimer ce PDF le retirera du site
+    for l in livres:
+        if l['id'] == id_: l['pdf'] = 'pdf/' + id_ + '.pdf'
+    ecrire_index(livres)
+
+
+def retirer(id_, garder_pdf=False):
+    livres = lire_index()
+    reste = [l for l in livres if l['id'] != id_]
+    if len(reste) == len(livres) and not (RACINE / 'livres' / id_).exists():
+        print(f'{id_} : livre introuvable.'); return []
+    titre = next((l['titre'] for l in livres if l['id'] == id_), id_)
+    ecrire_index(reste)
+    shutil.rmtree(RACINE / 'livres' / id_, ignore_errors=True)
+    if not garder_pdf:
+        (ARCHIVE / (id_ + '.pdf')).unlink(missing_ok=True)
+    print(f'Retiré : {titre}', flush=True)
+    return [titre]
+
+
+def synchroniser():
+    """Retire les livres dont le PDF a été supprimé de pdf/."""
+    faits = []
+    for l in lire_index():
+        if l.get('pdf') and not (RACINE / l['pdf']).exists():
+            faits += retirer(l['id'], garder_pdf=True)
+    return faits
 
 
 def nouveaux():
@@ -63,6 +109,12 @@ def refaire(id_):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    faits = refaire(args[1]) if args[:1] == ['--refaire'] and len(args) > 1 else nouveaux()
+    if args[:1] == ['--refaire'] and len(args) > 1:
+        faits = refaire(args[1])
+    elif args[:1] == ['--retirer'] and len(args) > 1:
+        faits = retirer(args[1]); print('\nLivres retirés :', ', '.join(faits) if faits else 'aucun'); sys.exit()
+    else:
+        retires = synchroniser()
+        faits = nouveaux()
     print('\nLivres publiés :', ', '.join(faits) if faits else 'aucun')
     (RACINE / '.livres-publies.txt').write_text(', '.join(faits), 'utf-8')
