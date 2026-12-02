@@ -1,3 +1,6 @@
 *.pdf
+!a-publier/*.pdf
+!pdf/*.pdf
 __pycache__/
 .DS_Store
+.livres-publies.txt

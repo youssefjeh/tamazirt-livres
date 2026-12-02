@@ -1,5 +1,5 @@
 # Netlify : publie le site à chaque push sur main.
-# Les outils de conversion et les fichiers de travail ne sont pas mis en ligne.
+# Les outils de conversion, les PDF et les fichiers de travail ne sont pas mis en ligne.
 [build]
   publish = "."
-  command = "rm -rf outils LISEZMOI.md livres/*/bandeaux-yeux.json"
+  command = "rm -rf outils LISEZMOI.md livres/*/bandeaux-yeux.json a-publier pdf .github .livres-publies.txt"

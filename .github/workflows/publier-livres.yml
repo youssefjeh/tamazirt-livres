@@ -1,0 +1,50 @@
+# Dépose un PDF dans a-publier/ (sur GitHub : Add file > Upload files) :
+# ce robot le convertit en livre, l'ajoute au site et pousse le résultat. Netlify publie ensuite.
+name: Publier les livres
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'a-publier/**'
+      - 'livres/*/bandeaux-yeux.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier-livres
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Installer les outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install -q pypdf pillow
+
+      - name: Convertir les nouveaux PDF
+        run: python3 outils/publier.py
+
+      - name: Refaire les livres dont les bandeaux ont changé
+        run: |
+          for f in $(git diff --name-only HEAD~1 HEAD -- 'livres/*/bandeaux-yeux.json' 2>/dev/null); do
+            python3 outils/publier.py --refaire "$(basename "$(dirname "$f")")"
+          done
+
+      - name: Enregistrer et pousser
+        run: |
+          git config user.name "iZRI robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A a-publier pdf livres
+          if git diff --cached --quiet; then echo "Rien à publier."; exit 0; fi
+          git commit -m "Publie : $(cat .livres-publies.txt 2>/dev/null || echo livres)"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
