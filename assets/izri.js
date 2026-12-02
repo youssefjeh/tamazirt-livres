@@ -16,9 +16,10 @@ const FENETRES = [
   },
   {
     id: 'akal', nom: 'iZRI.Akal', devise: 'Natural Treasures of the Land',
-    court: 'Saffron and Atlas roses: gifts of our ancestral land.',
+    court: 'iZRI saffron of Taznakht, hand-picked at dawn. Atlas roses soon.',
     image: 'assets/izri/ora.jpg', grande: 'assets/izri/ora-grand.jpg',
     logo: 'assets/izri/logo-ora.png', logoGrand: 'assets/izri/logo-ora-grand.png', variante: 'clair',
+    lien: 'akal.html', entrer: 'Enter the shop',
     description: 'From the sacred saffron fields to the wild roses of the Atlas, we bring you the purest gifts of our ancestral lands. Each product carries the essence of centuries-old cultivation traditions, harvested with reverence and care.',
     points: ['Premium Moroccan saffron', 'Wild rose water and derivatives', 'Ethically sourced and handpicked', 'Direct from local cooperatives']
   },
