@@ -92,7 +92,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Accueil : style iZRI (photo + voile sombre, sable, or safran) ---------- */
 :root { --sable: #f4efe6; --creme: #faf6ef; --safran: #c9a24d; --argile: #b08463; --nuit: #0d0d0d; --charbon: #1a1a1a;
   --display: "Cormorant Garamond", Georgia, serif; --texte: "DM Sans", system-ui, sans-serif; }
-html:has(body.accueil) { background: var(--sable); }
+html:has(body.accueil) { background: var(--sable); scroll-behavior: smooth; }
 body.accueil { background: var(--sable); color: var(--charbon); font-family: var(--texte); height: auto; min-height: 100vh; }
 .heros { position: relative; min-height: 72vh; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
 .heros .photo { position: absolute; inset: 0; background: url("fond-atlas.jpg") center/cover no-repeat; transform: scale(1.06);
@@ -136,4 +136,44 @@ body.accueil { background: var(--sable); color: var(--charbon); font-family: var
   .heros p.intro { font-size: 15px; }
   .rayon .grille { gap: 24px 16px; }
   .rayon .grille .livre { width: calc(50% - 8px); max-width: 200px; }
+}
+
+/* ---------- Fenêtres du groupe iZRI ---------- */
+.groupe { background: var(--nuit); color: var(--creme); padding: 72px 24px 84px; text-align: center;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%23C4A0521A' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 60px 60px; }
+.groupe .surtitre { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--safran); margin: 0 0 10px; }
+.groupe h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); margin: 0; }
+.groupe h2 em { color: var(--safran); }
+.groupe .ligne { width: 90px; height: 1px; background: var(--safran); margin: 18px auto 48px; }
+.fenetres { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; max-width: 1280px; margin: 0 auto; }
+.fenetre { position: relative; width: 228px; aspect-ratio: 4 / 5.6; overflow: hidden; display: block; text-decoration: none; color: var(--creme);
+  border: 1px solid rgba(201,162,77,.22); transition: transform .5s, border-color .5s, box-shadow .5s; }
+.fenetre .vue { position: absolute; inset: 0; background: center/cover no-repeat; filter: saturate(.85); transition: transform 1.2s ease, filter .6s; }
+.fenetre::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(13,13,13,.05) 25%, rgba(13,13,13,.6) 55%, rgba(13,13,13,.95)); }
+.fenetre .cartouche { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 18px 22px; }
+.fenetre .embleme { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 12px;
+  border: 1px solid rgba(201,162,77,.55); background: var(--nuit); }
+.fenetre .embleme.texte { display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--safran); letter-spacing: .05em; }
+.fenetre h3 { font-family: var(--display); font-weight: 400; font-size: 27px; margin: 0; }
+.fenetre .devise { font-family: var(--display); font-style: italic; color: var(--safran); font-size: 16px; margin: 2px 0 0; }
+.fenetre .desc { font-size: 13px; line-height: 1.5; color: rgba(250,246,239,.7); margin: 10px 0 0; max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height .5s, opacity .5s; }
+.fenetre .entrer { display: inline-block; margin-top: 12px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--creme);
+  padding-bottom: 3px; border-bottom: 1px solid var(--safran); }
+.fenetre:hover, .fenetre:focus-visible { transform: translateY(-6px); border-color: rgba(201,162,77,.7); box-shadow: 0 0 60px rgba(201,162,77,.18); }
+.fenetre:hover .vue, .fenetre:focus-visible .vue { transform: scale(1.06); filter: saturate(1); }
+.fenetre:hover .desc, .fenetre:focus-visible .desc, .fenetre.ici .desc { max-height: 80px; opacity: 1; }
+.fenetre.ici { border-color: rgba(201,162,77,.8); box-shadow: 0 0 50px rgba(201,162,77,.15); }
+.fenetre.ici::before { content: "Vous êtes ici"; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 2;
+  font-size: 10px; letter-spacing: .25em; text-transform: uppercase; background: var(--safran); color: var(--nuit); padding: 4px 10px; white-space: nowrap; }
+@media (max-width: 560px) {
+  .groupe { padding: 56px 16px 64px; }
+  .fenetres { gap: 14px; }
+  .fenetre { width: calc(50% - 7px); }
+  .fenetre.ici { width: 100%; aspect-ratio: 4 / 3.4; }
+  .fenetre .cartouche { padding: 0 10px 16px; }
+  .fenetre h3 { font-size: 22px; }
+  .fenetre .devise { font-size: 14px; }
+  .fenetre .embleme { width: 50px; height: 50px; }
 }

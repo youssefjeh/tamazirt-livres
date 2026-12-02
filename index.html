@@ -23,7 +23,65 @@
     <div class="defile" aria-hidden="true"></div>
   </header>
 
-  <section class="rayon">
+  <section class="groupe" id="groupe">
+    <p class="surtitre">Le groupe iZRI</p>
+    <h2>Les fenêtres d'<em>iZRI</em></h2>
+    <div class="ligne"></div>
+    <div class="fenetres">
+      <a class="fenetre ici" href="#bibliotheque">
+        <div class="vue" style="background-image:url('assets/izri/adliss.jpg')"></div>
+        <div class="cartouche">
+          <span class="embleme texte">ⴰⴷⵍⵉⵙ</span>
+          <h3>Adliss</h3>
+          <p class="devise">Livres · Récits de Tamazirt</p>
+          <p class="desc">Les livres de Youssef Jehbali, à lire page après page.</p>
+          <span class="entrer">Ouvrir la bibliothèque</span>
+        </div>
+      </a>
+      <a class="fenetre" data-izri="pic">
+        <div class="vue" style="background-image:url('assets/izri/pic.jpg')"></div>
+        <div class="cartouche">
+          <img class="embleme" src="assets/izri/logo-pic.png" alt="">
+          <h3>iZRI.pic</h3>
+          <p class="devise">Visual Art &amp; Photography</p>
+          <p class="desc">L'âme de la culture amazighe à travers l'objectif.</p>
+          <span class="entrer">Découvrir</span>
+        </div>
+      </a>
+      <a class="fenetre" data-izri="ora">
+        <div class="vue" style="background-image:url('assets/izri/ora.jpg')"></div>
+        <div class="cartouche">
+          <img class="embleme" src="assets/izri/logo-ora.png" alt="">
+          <h3>iZRI.ora</h3>
+          <p class="devise">Natural Treasures of the Land</p>
+          <p class="desc">Safran, rose de l'Atlas : les trésors de la terre ancestrale.</p>
+          <span class="entrer">Découvrir</span>
+        </div>
+      </a>
+      <a class="fenetre" data-izri="artisanal">
+        <div class="vue" style="background-image:url('assets/izri/artisanal.jpg')"></div>
+        <div class="cartouche">
+          <img class="embleme" src="assets/izri/logo-artisanal.png" alt="">
+          <h3>iZRI.artisanal</h3>
+          <p class="devise">Handmade Heritage</p>
+          <p class="desc">Tapis de Taznakht et savoir-faire transmis de main en main.</p>
+          <span class="entrer">Découvrir</span>
+        </div>
+      </a>
+      <a class="fenetre" data-izri="community">
+        <div class="vue" style="background-image:url('assets/izri/community.jpg')"></div>
+        <div class="cartouche">
+          <img class="embleme" src="assets/izri/logo-community.png" alt="">
+          <h3>iZRI.community</h3>
+          <p class="devise">Dialogue &amp; Connection</p>
+          <p class="desc">Un lieu de rencontre pour ceux qui partagent notre vision.</p>
+          <span class="entrer">Découvrir</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="rayon" id="bibliotheque">
     <main class="biblio">
       <p class="surtitre">Bibliothèque</p>
       <h2>Mes livres</h2>
@@ -40,6 +98,9 @@
   </footer>
 
   <script>
+    // Adresse du site iZRI : les autres fenêtres y mènent (change-la ici si besoin)
+    const SITE_IZRI = 'https://izri.dev/';
+    document.querySelectorAll('[data-izri]').forEach(a => { a.href = SITE_IZRI + '#' + a.dataset.izri; a.target = '_blank'; a.rel = 'noopener'; });
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     const couleurs = ['#7a3b2e', '#2f4f6f', '#3e5c3a', '#5b3a6b', '#8a5a1f', '#24524f'];
     fetch('livres/index.json').then(r => r.json()).then(livres => {
