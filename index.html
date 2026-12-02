@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adliss iZRI</title>
-  <meta name="description" content="Adliss — the books of Youssef Jehbali: stories and memory of Tamazirt, to read page by page.">
+  <title>iZRI — Where Vision Meets Heritage</title>
+  <meta name="description" content="iZRI — a cultural and creative collective rooted in the South-East of Morocco: books, art, land, craft and community.">
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body class="accueil">
-  <header class="heros">
-    <div class="photo" role="img" aria-label="Atlas landscape"></div>
+  <header class="heros heros-groupe">
+    <div class="photo" role="img" aria-label="Atlas Mountains landscape"></div>
     <div class="contenu">
-      <img class="logo" src="assets/logo-izri-clair.png" alt="iZRI — Where Vision Meets Heritage">
-      <h1>Adliss — The Books of Tamazirt</h1>
+      <h1>iZRI — Where Vision Meets Heritage</h1>
       <div class="ligne"></div>
-      <p class="langues">ⴰⴷⵍⵉⵙ · Livres · Books</p>
-      <p class="intro">Stories born of the land, of memory, and of those who carry it. Read them page by page, on your phone or your computer.</p>
+      <p class="intro">iZRI is a cultural and creative collective rooted in the South-East of Morocco, dedicated to preserving, reinterpreting, and modernizing Amazigh heritage.</p>
+      <p class="intro second">Through books, art, land, craftsmanship, and community, iZRI explores culture as a living vision — a gaze connecting memory, identity, and contemporary expression.</p>
     </div>
     <div class="defile" aria-hidden="true"></div>
   </header>
@@ -44,49 +43,14 @@
     <p class="surtitre">The iZRI Group</p>
     <h2>The Windows of <em>iZRI</em></h2>
     <div class="ligne"></div>
-    <div class="fenetres" data-fenetres="idlissn"></div>
-  </section>
-
-  <section class="rayon" id="bibliotheque">
-    <main class="biblio">
-      <p class="surtitre">Library</p>
-      <h2>My Books</h2>
-      <div class="ligne"></div>
-      <div class="grille" id="grille"><p class="vide">Loading…</p></div>
-    </main>
+    <div class="fenetres" data-fenetres=""></div>
   </section>
 
   <footer class="pied-accueil"></footer>
 
-  <script src="assets/izri.js?v=5"></script>
+  <script src="assets/izri.js?v=6"></script>
   <script>
     remplirFenetres(); remplirPied();
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-    const couleurs = ['#7a3b2e', '#2f4f6f', '#3e5c3a', '#5b3a6b', '#8a5a1f', '#24524f'];
-    fetch('livres/index.json').then(r => r.json()).then(livres => {
-      const g = document.getElementById('grille');
-      g.innerHTML = '';
-      if (!livres.length) { g.innerHTML = '<p class="vide">No books yet.</p>'; return; }
-      livres.forEach((l, i) => {
-        let prog = '';
-        try { const p = JSON.parse(localStorage.getItem('pos:' + l.id)); if (p && p.pct) prog = p.pct + '% read'; } catch (e) {}
-        const a = document.createElement('a');
-        a.className = 'livre';
-        a.href = 'lire.html?livre=' + encodeURIComponent(l.id);
-        const fond = l.couverture ? `background-image:url('livres/${l.id}/${l.couverture}')`
-                                  : `background:${l.couleur || couleurs[i % couleurs.length]}`;
-        a.innerHTML = `<div class="couverture" style="${fond}"><div class="t"></div><div class="a"></div></div>
-                       <div class="meta"><div class="n"></div><div class="prog">${prog}</div></div>`;
-        if (!l.couverture) {   // a cover image already contains the title
-          a.querySelector('.t').textContent = l.titre;
-          a.querySelector('.a').textContent = l.auteur || '';
-        }
-        a.querySelector('.n').textContent = l.titre;
-        g.appendChild(a);
-      });
-    }).catch(() => {
-      document.getElementById('grille').innerHTML = '<p class="vide">Could not load the book list (open the site through a web server, not by double-clicking the file).</p>';
-    });
   </script>
 </body>
 </html>

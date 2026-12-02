@@ -4,7 +4,7 @@ const FENETRES = [
     id: 'idlissn', nom: 'iZRI.Idlissn', devise: 'Books · Stories of Tamazirt',
     court: 'The books of Youssef Jehbali, to read page by page.',
     image: 'assets/izri/adliss.jpg', logo: 'assets/izri/logo-idlissn.png',
-    lien: 'index.html#bibliotheque', entrer: 'Open the library'
+    lien: 'idlissn.html', entrer: 'Enter the library'
   },
   {
     id: 'tiwllafin', nom: 'iZRI.Tiwllafin', devise: 'Visual Art & Photography',
