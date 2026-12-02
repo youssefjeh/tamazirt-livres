@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=14">
+  <link rel="stylesheet" href="assets/style.css?v=16">
 </head>
 <body class="accueil">
   <header class="heros heros-groupe">
@@ -46,11 +46,45 @@
     <div class="fenetres" data-fenetres=""></div>
   </section>
 
+  <section class="avis avis-accueil" id="avis" data-avis="izri">
+    <p class="surtitre">Voices</p>
+    <h2>What they say about <em>iZRI</em></h2>
+    <div class="ligne"></div>
+    <p class="avis-moyenne"></p>
+    <div class="avis-liste"></div>
+    <details class="avis-ecrire">
+      <summary class="bouton">Leave a review</summary>
+      <form name="avis" method="POST" data-netlify="true" netlify-honeypot="pot-de-miel">
+        <input type="hidden" name="form-name" value="avis">
+        <input type="hidden" name="fenetre" value="izri">
+        <p class="cache"><label>Leave empty <input name="pot-de-miel"></label></p>
+        <p class="notes-titre">Your rating</p>
+        <fieldset class="notes" aria-label="Your rating">
+          <input type="radio" id="n5" name="note" value="5" checked><label for="n5" title="5">★</label>
+          <input type="radio" id="n4" name="note" value="4"><label for="n4" title="4">★</label>
+          <input type="radio" id="n3" name="note" value="3"><label for="n3" title="3">★</label>
+          <input type="radio" id="n2" name="note" value="2"><label for="n2" title="2">★</label>
+          <input type="radio" id="n1" name="note" value="1"><label for="n1" title="1">★</label>
+        </fieldset>
+        <div class="deux-champs">
+          <label>Name<input name="nom" required maxlength="60"></label>
+          <label>City <small>(optional)</small><input name="ville" maxlength="60"></label>
+        </div>
+        <label>Your review<textarea name="texte" required rows="4" maxlength="800"></textarea></label>
+        <label>Email <small>(optional, never shown)</small><input type="email" name="email" maxlength="120"></label>
+        <button class="bouton plein" type="submit">Send my review</button>
+        <p class="avis-message" role="status"></p>
+        <p class="avis-note">Reviews are read before they appear on the site.</p>
+      </form>
+    </details>
+  </section>
+
   <footer class="pied-accueil"></footer>
 
   <script src="assets/izri.js?v=7"></script>
+  <script src="assets/avis.js?v=3"></script>
   <script>
-    remplirFenetres(); remplirPied();
+    remplirFenetres(); remplirPied(); remplirAvisAccueil();
   </script>
 </body>
 </html>

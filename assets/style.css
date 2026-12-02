@@ -429,3 +429,54 @@ html:not(.sans-js) .revele:not(.vu) { opacity: 0; transform: translateY(28px); }
   .bandeau span { font-size: 16px; }
   .bouton { padding: 12px 18px; letter-spacing: .14em; }
 }
+
+/* ---------- Avis (reviews) ---------- */
+section.avis { background: var(--creme); color: var(--charbon); text-align: center; padding: 88px clamp(16px, 5vw, 64px);
+  border-top: 1px solid rgba(201,162,77,.18); }
+section.avis .surtitre { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--safran); margin: 0 0 10px; }
+section.avis h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.5vw, 46px); margin: 0; }
+section.avis h2 em { color: var(--safran); }
+section.avis .ligne { width: 90px; height: 1px; background: var(--safran); margin: 18px auto 30px; }
+.avis-moyenne { margin: 0 0 30px; font-size: 14px; color: #6b6158; }
+.avis-moyenne .etoiles { font-size: 20px; }
+.etoiles { color: var(--safran); letter-spacing: .12em; font-size: 16px; }
+.etoiles i { font-style: normal; color: rgba(201,162,77,.25); }
+.avis-liste { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 1120px; margin: 0 auto; }
+.avis-carte, .avis-lien { width: min(340px, 100%); }
+.avis-lien { text-decoration: none; color: inherit; display: block; }
+.avis-carte { margin: 0; background: #fff; border: 1px solid rgba(201,162,77,.3); padding: 30px 26px 24px; text-align: left; position: relative;
+  box-sizing: border-box; height: 100%; transition: transform .4s, box-shadow .4s; }
+.avis-carte::before { content: "“"; position: absolute; top: -6px; right: 18px; font-family: "IM Fell English", var(--display); font-size: 84px;
+  color: rgba(201,162,77,.22); line-height: 1; }
+.avis-lien:hover .avis-carte { transform: translateY(-4px); box-shadow: 0 14px 40px -14px rgba(0,0,0,.25); }
+.avis-carte blockquote { margin: 14px 0 18px; font-family: "IM Fell English", var(--display); font-style: italic; font-size: 19px; line-height: 1.5; color: #3b342d; }
+.avis-carte figcaption b { display: block; font-weight: 500; font-size: 14px; }
+.avis-carte figcaption span { font-size: 12px; letter-spacing: .08em; color: var(--argile); }
+.avis-vide { color: #6b6158; font-family: "IM Fell English", var(--display); font-style: italic; font-size: 20px; margin: 0; }
+.avis-ecrire { margin: 40px auto 0; max-width: 640px; }
+.avis-ecrire summary { list-style: none; cursor: pointer; color: var(--charbon); }
+.avis-ecrire summary::-webkit-details-marker { display: none; }
+.avis-ecrire[open] summary { background: var(--safran); color: var(--nuit); }
+.avis-ecrire form { text-align: left; margin-top: 26px; background: #fff; border: 1px solid rgba(201,162,77,.3); padding: 28px clamp(18px, 4vw, 36px); }
+.avis-ecrire label { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--argile); margin-bottom: 16px; }
+.avis-ecrire label small { text-transform: none; letter-spacing: 0; color: #9a8f82; }
+.avis-ecrire input:not([type=radio]), .avis-ecrire textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px 12px;
+  border: 1px solid #ddd5c5; background: var(--creme); font: 16px var(--texte); color: var(--charbon); border-radius: 0; }
+.avis-ecrire input:focus, .avis-ecrire textarea:focus { outline: none; border-color: var(--safran); }
+.avis-ecrire .deux-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.avis-ecrire .cache { position: absolute; left: -9999px; }
+.notes { border: 0; padding: 0; margin: 0 0 16px; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.notes-titre { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--argile); margin: 0 0 2px; }
+.notes input { position: absolute; opacity: 0; width: 0; }
+.notes label { font-size: 30px; color: rgba(201,162,77,.3); cursor: pointer; margin: 0; letter-spacing: 0; transition: color .2s; }
+.notes input:checked ~ label, .notes label:hover, .notes label:hover ~ label { color: var(--safran); }
+.notes input:focus-visible + label { outline: 1px solid var(--safran); }
+.avis-ecrire button { cursor: pointer; font-family: var(--texte); border: 1px solid var(--safran); }
+.avis-message { margin: 14px 0 0; font-size: 14px; min-height: 1em; }
+.avis-message.ok { color: #3e6b3a; } .avis-message.erreur { color: #a3402a; } .avis-message.info { color: var(--argile); }
+.avis-note { margin: 6px 0 0; font-size: 12px; color: #9a8f82; }
+.avis-accueil { background: var(--sable); }
+@media (max-width: 560px) {
+  section.avis { padding: 64px 16px; }
+  .avis-ecrire .deux-champs { grid-template-columns: 1fr; }
+}
