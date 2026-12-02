@@ -58,8 +58,8 @@
   document.documentElement.style.setProperty('--font-size', taille + 'px');
 
   Promise.all([
-    fetch('livres/' + encodeURIComponent(id) + '/livre.json').then(r => r.json()),
-    fetch('livres/index.json').then(r => r.json()).catch(() => [])
+    fetch('livres/' + encodeURIComponent(id) + '/livre.json', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('livres/index.json', { cache: 'no-store' }).then(r => r.json()).catch(() => [])
   ]).then(([data, liste]) => {
     livre = data;
     // couverture : page 1 du livre + fond transparent
