@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=17">
+  <link rel="stylesheet" href="assets/style.css?v=19">
 </head>
 <body class="accueil page-salle">
   <nav class="haut sur-sombre">
@@ -58,7 +58,7 @@
           <input type="radio" id="n1" name="note" value="1"><label for="n1" title="1">★</label>
         </fieldset>
         <div class="deux-champs">
-          <label>Name<input name="nom" required maxlength="60"></label>
+          <label>Name<input name="name" required maxlength="60"></label>
           <label>City <small>(optional)</small><input name="ville" maxlength="60"></label>
         </div>
         <label>Your review<textarea name="texte" required rows="4" maxlength="800"></textarea></label>
@@ -80,11 +80,18 @@
   <footer class="pied-accueil"></footer>
 
   <script src="assets/izri.js?v=9"></script>
-  <script src="assets/avis.js?v=3"></script>
+  <script src="assets/langues.js?v=5"></script>
+  <script src="assets/avis.js?v=6"></script>
   <script>
     remplirFenetres(); remplirPied(); remplirAvis();
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
     const couleurs = ['#7a3b2e', '#2f4f6f', '#3e5c3a', '#5b3a6b', '#8a5a1f', '#24524f'];
+    // Books in the visitor's language come first
+    const trierLivres = () => {
+      const g = document.getElementById('grille'), l = (typeof langue !== 'undefined' && langue) || 'en';
+      [...g.querySelectorAll('a.livre')].sort((a, b) => (b.dataset.langue === l) - (a.dataset.langue === l)).forEach(x => g.appendChild(x));
+    };
+    document.addEventListener('langue', trierLivres);
     fetch('livres/index.json', { cache: 'no-store' }).then(r => r.json()).then(livres => {
       const g = document.getElementById('grille');
       g.innerHTML = '';
@@ -105,8 +112,10 @@
         }
         a.querySelector('.n').textContent = l.titre;
         if (l.langue === 'ar') { a.dir = 'rtl'; a.lang = 'ar'; a.classList.add('ar'); }
+        a.dataset.langue = l.langue || 'fr';
         g.appendChild(a);
       });
+      trierLivres();
     }).catch(() => {
       document.getElementById('grille').innerHTML = '<p class="vide">Could not load the book list (open the site through a web server, not by double-clicking the file).</p>';
     });

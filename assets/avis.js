@@ -49,7 +49,7 @@ function remplirAvis() {
         ` <span>${moy.toFixed(1)} / 5 · ${l.length} review${l.length > 1 ? 's' : ''}</span>`;
       l.forEach(a => z.appendChild(carteAvis(a)));
     } else {
-      z.innerHTML = '<p class="avis-vide">No reviews yet. Be the first to share your experience.</p>';
+      z.innerHTML = '<p class="avis-vide">Your words matter to us. Share your experience with iZRI.</p>';
     }
     const champ = sec.querySelector('input[name="fenetre"]');
     if (champ) champ.value = id;
@@ -64,7 +64,7 @@ function remplirAvisAccueil() {
   const tous = listeAvis('izri').map(a => [a, null]);
   FENETRES.forEach(f => listeAvis(f.id).forEach(a => tous.push([a, f])));
   const z = sec.querySelector('.avis-liste');
-  if (!tous.length) z.innerHTML = '<p class="avis-vide">No reviews yet. Be the first to share your experience.</p>';
+  if (!tous.length) z.innerHTML = '<p class="avis-vide">Your words matter to us. Share your experience with iZRI.</p>';
   tous.slice(0, 6).forEach(([a, f]) => {
     const c = carteAvis(a, f ? f.nom : '');
     if (!f) { z.appendChild(c); return; }

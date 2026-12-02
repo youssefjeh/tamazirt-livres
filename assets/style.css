@@ -491,3 +491,59 @@ section.avis .ligne { width: 90px; height: 1px; background: var(--safran); margi
 .suivre p:not(.surtitre) { font-family: "IM Fell English", var(--display); font-style: italic; font-size: 19px; color: rgba(250,246,239,.75); max-width: 560px; margin: 0 auto 30px; line-height: 1.6; }
 .suivre .bouton { display: inline-flex; align-items: center; gap: 10px; color: var(--creme); }
 .suivre .bouton svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Langues : bouton EN · FR · ع ---------- */
+.choix-langue { direction: ltr; display: inline-flex; border: 1px solid rgba(201,162,77,.55); border-radius: 999px; overflow: hidden; margin-left: auto; margin-right: 22px;
+  backdrop-filter: blur(4px); background: rgba(13,13,13,.18); }
+.choix-langue button { font: 500 12px var(--texte, system-ui); letter-spacing: .12em; padding: 7px 12px; color: inherit; cursor: pointer; transition: background .3s, color .3s; }
+.choix-langue button[lang="ar"] { font-family: "Amiri", "Tajawal", serif; font-size: 16px; letter-spacing: 0; padding: 3px 13px 5px; }
+.choix-langue button:hover { background: rgba(201,162,77,.25); }
+.choix-langue button.actif { background: var(--safran, #c9a24d); color: #0d0d0d; }
+.choix-langue.flottant { position: absolute; top: 20px; right: clamp(16px, 4vw, 48px); z-index: 20; margin: 0; color: #faf6ef; background: rgba(13,13,13,.35); }
+html[dir="rtl"] .choix-langue.flottant { right: auto; left: clamp(16px, 4vw, 48px); }
+html[dir="rtl"] .choix-langue { margin-left: 22px; margin-right: auto; }
+.page-fenetre .haut:not(:has(+ .volet.sombre)) .choix-langue { background: rgba(255,255,255,.5); }
+.reglage .choix-langue { margin: 0; color: var(--fg); background: none; border-color: var(--line); }
+.reglage .choix-langue button { padding: 10px 16px; }
+@media (max-width: 560px) {
+  .haut .choix-langue { margin-right: 10px; }
+  html[dir="rtl"] .haut .choix-langue { margin-left: 10px; }
+  .choix-langue button { padding: 6px 9px; letter-spacing: .06em; }
+  .choix-langue button[lang="ar"] { padding: 2px 10px 4px; }
+  .haut .retour { font-size: 11px; letter-spacing: .06em; }
+}
+
+/* "You are here" badge */
+html[lang="fr"] .fenetre.ici::before { content: "Vous êtes ici"; }
+html[lang="ar"] .fenetre.ici::before { content: "أنت هنا"; letter-spacing: 0; }
+
+/* ---------- Arabe : écriture de droite à gauche, polices arabes ---------- */
+html[lang="ar"] body.accueil { --display: "Cormorant Garamond", "Aref Ruqaa", "Amiri", serif; --texte: "DM Sans", "Tajawal", system-ui, sans-serif; }
+html[lang="ar"] body.accueil * { letter-spacing: 0 !important; font-style: normal !important; }
+html[lang="ar"] body.accueil :is(p, li, blockquote, span, label, a, summary, button, small) { font-family: "DM Sans", "Tajawal", sans-serif; }
+html[lang="ar"] body.accueil :is(h1, h2, h3, .devise, .citation, blockquote, .intro, .accroche, .avis-vide, .etapes b, .chiffres b, .sur-h1, .langues) {
+  font-family: "Cormorant Garamond", "Aref Ruqaa", "Amiri", serif; }
+html[lang="ar"] body.accueil :is(.intro, .description, .sens p, .akal-origine p, .accroche, .suivre p, .avis-vide, .etapes span, .akal-conseils li) {
+  font-family: "Amiri", serif; line-height: 1.9; }
+html[lang="ar"] body.accueil .heros h1, html[lang="ar"] body.accueil section h2 { line-height: 1.5; }
+html[lang="ar"] .heros p.intro, html[lang="ar"] .volet .description, html[lang="ar"] .sens p:not(.surtitre):not(.citation) { font-size: 1.12em; }
+html[lang="ar"] body.accueil .bandeau { direction: ltr; }
+html[lang="ar"] body.accueil .bandeau span { font-family: "Aref Ruqaa", "Amiri", serif; font-size: 21px; }
+html[lang="ar"] .surtitre, html[lang="ar"] .fenetre .entrer, html[lang="ar"] .bouton, html[lang="ar"] .haut .retour { font-size: 14px !important; }
+html[dir="rtl"] .heros-akal { text-align: right; }
+html[dir="rtl"] .heros-akal::after { background:
+  linear-gradient(270deg, rgba(13,13,13,.86) 0%, rgba(13,13,13,.62) 28%, rgba(13,13,13,.12) 52%, rgba(13,13,13,0) 70%),
+  linear-gradient(to bottom, rgba(13,13,13,.5), transparent 22%, transparent 78%, rgba(13,13,13,.55)); }
+html[dir="rtl"] .page-akal .heros-akal .contenu { margin-left: 0; margin-right: clamp(16px, 6vw, 110px); }
+html[dir="rtl"] .heros-akal .defile { right: auto; left: clamp(16px, 4vw, 48px); }
+html[dir="rtl"] .page-akal .ligne.gauche { margin-left: auto; margin-right: 0; }
+html[dir="rtl"] .akal-origine .deux .surtitre, html[dir="rtl"] .akal-origine .deux h2, html[dir="rtl"] .akal-conseils .carte .surtitre { text-align: right; }
+html[dir="rtl"] .akal-photo::before { left: auto; right: -16px; }
+html[dir="rtl"] .volet li::before { margin: 0 0 0 12px; }
+html[dir="rtl"] .akal-conseils .carte li::before { margin: 10px 0 0 12px; }
+html[dir="rtl"] .volet .cadre::before { right: auto; left: -16px; }
+html[dir="rtl"] .avis-carte { text-align: right; }
+html[dir="rtl"] .avis-carte::before { right: auto; left: 18px; }
+html[dir="rtl"] .avis-ecrire form { text-align: right; }
+html[dir="rtl"] .ornement span:first-child { transform: scaleX(-1); } html[dir="rtl"] .ornement span:last-child { transform: none; }
+@media (max-width: 560px) { html[dir="rtl"] .page-akal .heros-akal .contenu { margin: 0; } }
