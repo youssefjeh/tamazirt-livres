@@ -1,6 +1,15 @@
 // Windows of the iZRI group: shared by the home page (index.html) and the window pages (fenetre.html)
 const FENETRES = [
   {
+    id: 'akal', nom: 'iZRI.Akal', devise: 'Natural Treasures of the Land',
+    court: 'iZRI saffron of Taznakht, hand-picked at dawn. Atlas roses soon.',
+    image: 'assets/izri/ora.jpg', grande: 'assets/izri/ora-grand.jpg',
+    logo: 'assets/izri/logo-ora.png', logoGrand: 'assets/izri/logo-ora-grand.png', variante: 'clair',
+    lien: 'akal.html', entrer: 'Enter the shop',
+    description: 'From the sacred saffron fields to the wild roses of the Atlas, we bring you the purest gifts of our ancestral lands. Each product carries the essence of centuries-old cultivation traditions, harvested with reverence and care.',
+    points: ['Premium Moroccan saffron', 'Wild rose water and derivatives', 'Ethically sourced and handpicked', 'Direct from local cooperatives']
+  },
+  {
     id: 'idlissn', nom: 'iZRI.Idlissn', devise: 'Books · Stories of Tamazirt',
     court: 'The books of Youssef Jehbali, to read page by page.',
     image: 'assets/izri/adliss.jpg', logo: 'assets/izri/logo-idlissn.png',
@@ -15,16 +24,7 @@ const FENETRES = [
     points: ['Fine art photography collections', 'Documentary series on Amazigh life', 'Editorial and artistic collaborations', 'Exhibition curation']
   },
   {
-    id: 'akal', nom: 'iZRI.Akal', devise: 'Natural Treasures of the Land',
-    court: 'iZRI saffron of Taznakht, hand-picked at dawn. Atlas roses soon.',
-    image: 'assets/izri/ora.jpg', grande: 'assets/izri/ora-grand.jpg',
-    logo: 'assets/izri/logo-ora.png', logoGrand: 'assets/izri/logo-ora-grand.png', variante: 'clair',
-    lien: 'akal.html', entrer: 'Enter the shop',
-    description: 'From the sacred saffron fields to the wild roses of the Atlas, we bring you the purest gifts of our ancestral lands. Each product carries the essence of centuries-old cultivation traditions, harvested with reverence and care.',
-    points: ['Premium Moroccan saffron', 'Wild rose water and derivatives', 'Ethically sourced and handpicked', 'Direct from local cooperatives']
-  },
-  {
-    id: 'artisanal', nom: 'iZRI.artisanal', devise: 'Handmade Heritage',
+    id: 'artisanal', nom: 'iZRI.Artisanat', devise: 'Handmade Heritage',
     court: 'Taznakht carpets and crafts handed down through generations.',
     image: 'assets/izri/artisanal.jpg', grande: 'assets/izri/artisanal-grand.jpg',
     logo: 'assets/izri/logo-artisanal.png', logoGrand: 'assets/izri/logo-artisanal-grand.png', variante: 'sombre',
@@ -32,7 +32,7 @@ const FENETRES = [
     points: ['Authentic Taznakht carpets', 'Curated vintage collection', 'Artisan partnerships', 'Custom commissions']
   },
   {
-    id: 'community', nom: 'iZRI.community', devise: 'Dialogue & Connection',
+    id: 'community', nom: 'iZRI.Community', devise: 'Dialogue & Connection',
     court: 'A gathering space for those who share our vision.',
     image: 'assets/izri/community.jpg', grande: 'assets/izri/community-grand.jpg',
     logo: 'assets/izri/logo-community.png', logoGrand: 'assets/izri/logo-community-grand.png', variante: 'clair',
