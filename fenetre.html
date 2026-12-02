@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iZRI</title>
+  <link rel="icon" href="assets/logo-izri.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+</head>
+<body class="accueil page-fenetre">
+  <nav class="haut">
+    <a class="marque" href="index.html"><img src="assets/logo-izri.png" alt="iZRI"></a>
+    <a class="retour" href="index.html#groupe">← All windows</a>
+  </nav>
+
+  <section class="volet" id="volet">
+    <div class="texte">
+      <img class="grand-logo" id="logo" alt="">
+      <h1 id="nom"></h1>
+      <p class="devise" id="devise"></p>
+      <div class="trait"></div>
+      <p class="description" id="description"></p>
+      <ul id="points"></ul>
+    </div>
+    <div class="cadre">
+      <img id="image" alt="">
+    </div>
+  </section>
+
+  <section class="groupe autres">
+    <p class="surtitre">The iZRI Group</p>
+    <h2>Other <em>windows</em></h2>
+    <div class="ligne"></div>
+    <div class="fenetres" id="autres"></div>
+  </section>
+
+  <footer class="pied-accueil"></footer>
+
+  <script src="assets/izri.js?v=5"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('f');
+    const f = FENETRES.find(x => x.id === id && !x.lien);
+    if (!f) { location.replace('index.html#groupe'); }
+    else {
+      document.title = f.nom + ' — iZRI';
+      const v = document.getElementById('volet');
+      v.classList.add(f.variante === 'sombre' ? 'sombre' : 'clair');
+      if (f.variante === 'sombre') document.querySelector('.marque img').src = 'assets/logo-izri-clair.png';
+      document.getElementById('logo').src = f.logoGrand;
+      document.getElementById('nom').textContent = f.nom;
+      document.getElementById('devise').textContent = f.devise;
+      document.getElementById('description').textContent = f.description;
+      const im = document.getElementById('image'); im.src = f.grande; im.alt = f.nom;
+      const ul = document.getElementById('points');
+      f.points.forEach(p => { const li = document.createElement('li'); li.textContent = p; ul.appendChild(li); });
+      const z = document.getElementById('autres');
+      FENETRES.filter(x => x.id !== f.id).forEach(x => z.appendChild(carteFenetre(x, false)));
+      remplirPied();
+    }
+  </script>
+</body>
+</html>

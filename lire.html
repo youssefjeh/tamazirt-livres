@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Lecture</title>
+  <title>Reading</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 <div class="fond" id="fond"></div>
 <div class="liseuse">
   <div class="barre">
-    <a href="index.html" title="Bibliothèque">←</a>
+    <a href="index.html" title="Library">←</a>
     <div class="titre" id="titre"></div>
-    <button id="btnChap" title="Chapitres">☰</button>
-    <button id="btnReg" title="Réglages">Aa</button>
+    <button id="btnChap" title="Chapters">☰</button>
+    <button id="btnReg" title="Settings">Aa</button>
   </div>
   <div class="zone" id="zone">
-    <div class="page" id="page"></div>
-    <div class="page mesure" id="mesure"></div>
+    <div class="page" id="page" lang="fr"></div>
+    <div class="page mesure" id="mesure" lang="fr"></div>
     <div class="tap g" id="tapG"></div>
     <div class="tap d" id="tapD"></div>
   </div>
@@ -30,15 +30,15 @@
   </div>
 </div>
 
-<div class="panneau" id="pChap"><div class="boite"><h3>Chapitres</h3><div id="listeChap"></div></div></div>
+<div class="panneau" id="pChap"><div class="boite"><h3>Chapters</h3><div id="listeChap"></div></div></div>
 <div class="panneau" id="pReg"><div class="boite">
-  <h3>Taille du texte</h3>
+  <h3>Text size</h3>
   <div class="reglage choix" id="tailles">
     <button data-v="16">A−</button><button data-v="19">A</button><button data-v="22">A+</button><button data-v="26">A++</button>
   </div>
-  <h3>Thème</h3>
+  <h3>Theme</h3>
   <div class="reglage choix" id="themes">
-    <button data-v="">Clair</button><button data-v="sepia">Sépia</button><button data-v="sombre">Sombre</button>
+    <button data-v="">Light</button><button data-v="sepia">Sepia</button><button data-v="sombre">Dark</button>
   </div>
 </div></div>
 
@@ -89,7 +89,7 @@
     const pos = store.get('pos:' + id);
     const go = () => paginer(pos ? pos.ancre : { b: 0, m: 0 });
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
-  }).catch(() => { $('page').innerHTML = '<p>Livre introuvable.</p>'; });
+  }).catch(() => { $('page').innerHTML = '<p>Book not found.</p>'; });
 
   // ---- Pagination : remplir chaque page jusqu'à ce qu'elle déborde ----
   function rendreBloc(bl, debut, fin) {
@@ -199,7 +199,7 @@
     if (sens) pg.classList.add(sens > 0 ? 'anim-g' : 'anim-d');
     const pct = Math.round((courant + 1) / pages.length * 100);
     $('numPage').textContent = (courant + 1) + ' / ' + pages.length;
-    $('pct').textContent = pct + ' %';
+    $('pct').textContent = pct + '%';
     $('prog').style.width = pct + '%';
     const ci = blocs[pages[courant].debut.b].ci;
     document.querySelectorAll('.chap').forEach(b => b.classList.toggle('actif', +b.dataset.ci === ci));
