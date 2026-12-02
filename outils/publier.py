@@ -10,9 +10,10 @@ Pour chaque PDF de a-publier/ :
     python3 outils/publier.py              # convertit les PDF de a-publier/
     python3 outils/publier.py --refaire ID # reconvertit pdf/ID.pdf (ex. après avoir ajouté des bandeaux sur les yeux)
 
-C'est ce que lance GitHub (.github/workflows/publier-livres.yml) à chaque push.
+Sur ton ordinateur, outils/serveur.py le lance tout seul dès qu'un PDF arrive.
+C'est aussi ce que lance GitHub (.github/workflows/publier-livres.yml) à chaque push.
 """
-import json, re, subprocess, sys, unicodedata
+import json, os, re, subprocess, sys, unicodedata
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -28,7 +29,8 @@ def slug(t):
 def convertir(pdf, id_, titre, auteur):
     print(f'\n=== {titre} ({id_}) ===', flush=True)
     subprocess.run([sys.executable, str(RACINE / 'outils' / 'pdf_vers_livre.py'), str(pdf),
-                    '--id', id_, '--titre', titre, '--auteur', auteur], check=True)
+                    '--id', id_, '--titre', titre, '--auteur', auteur], check=True,
+                   env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
 
 
 def nouveaux():
