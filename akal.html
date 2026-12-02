@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=16">
+  <link rel="stylesheet" href="assets/style.css?v=17">
 </head>
 <body class="accueil page-salle page-akal">
   <nav class="haut sur-sombre">
@@ -28,7 +28,7 @@
       <p class="intro">iZRI saffron, picked by hand at dawn at the foot of Jbel Siroua, dried slowly and packed with care. A gift of our land, from our families to your table.</p>
       <div class="boutons">
         <a class="bouton plein" href="#safran">Discover the saffron</a>
-        <a class="bouton" data-lien="instagram" href="#" target="_blank" rel="noopener">Order on Instagram</a>
+        <a class="bouton" data-lien="message" href="#" target="_blank" rel="noopener">Order by message</a>
       </div>
     </div>
     <div class="defile" aria-hidden="true"></div>
@@ -82,7 +82,7 @@
           <h3>Formats</h3>
           <div class="formats" id="formats"></div>
           <p class="note-prix" id="note-prix"></p>
-          <a class="bouton plein sombre-txt" data-lien="instagram" href="#" target="_blank" rel="noopener">Order by message on Instagram</a>
+          <a class="bouton plein sombre-txt" data-lien="message" href="#" target="_blank" rel="noopener">Order by message on Instagram</a>
         </div>
       </div>
     </div>
@@ -145,7 +145,7 @@
     <div class="revele cadre-video">
       <video src="assets/akal/safran-taznakht.mp4" poster="assets/akal/champ.jpg" controls playsinline preload="metadata"></video>
     </div>
-    <p><a class="bouton" data-lien="instagram" href="#" target="_blank" rel="noopener">Follow us on Instagram</a></p>
+    <p><a class="bouton" data-lien="instagram" href="#" target="_blank" rel="noopener">Follow @izri.akal on Instagram</a></p>
   </section>
 
   <!-- 7. Coming soon -->
@@ -201,12 +201,13 @@
 
   <footer class="pied-accueil"></footer>
 
-  <script src="assets/izri.js?v=8"></script>
+  <script src="assets/izri.js?v=9"></script>
   <script src="assets/avis.js?v=3"></script>
   <script>
     // ---- Shop details: edit here ----
     const AKAL = {
-      instagram: 'https://www.instagram.com/reel/DS0ZQZqCqsq/',
+      instagram: 'https://www.instagram.com/izri.akal/',
+      message: 'https://ig.me/m/izri.akal',   // opens a direct message to @izri.akal
       // Formats and prices: replace prix: '' by e.g. '120 MAD'
       formats: [
         { poids: '1 g', prix: '' },
@@ -217,6 +218,7 @@
     };
 
     document.querySelectorAll('[data-lien="instagram"]').forEach(a => a.href = AKAL.instagram);
+    document.querySelectorAll('[data-lien="message"]').forEach(a => a.href = AKAL.message);
     const zf = document.getElementById('formats');
     AKAL.formats.forEach(f => {
       const d = document.createElement('div');

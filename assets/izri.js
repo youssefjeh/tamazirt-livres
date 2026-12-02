@@ -72,13 +72,17 @@ const ICONES = {
   Twitter: '<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>'
 };
 
+// Social links of the group (an empty link hides the icon)
+const RESEAUX = { Instagram: 'https://www.instagram.com/izri_grp/', Facebook: '', Twitter: '' };
+
 function remplirPied() {
   const p = document.querySelector('footer.pied-accueil');
   if (!p) return;
   const liens = [['About', 'index.html#about'], ...FENETRES.map(f => [f.nom, lienFenetre(f)])]
     .map(([n, h]) => `<a href="${h}">${n}</a>`).join('');
   const reseaux = Object.entries(ICONES)
-    .map(([n, svg]) => `<a href="#" aria-label="${n}"><svg viewBox="0 0 24 24">${svg}</svg></a>`).join('');
+    .filter(([n]) => RESEAUX[n])
+    .map(([n, svg]) => `<a href="${RESEAUX[n]}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${svg}</svg></a>`).join('');
   p.innerHTML = `<a href="index.html"><img class="logo" src="assets/logo-izri-clair.png" alt="iZRI"></a>
     <blockquote>"From the gaze of our ancestors to the vision of tomorrow — we carry the light of Tamazight across generations."</blockquote>
     <div class="ligne"></div>
