@@ -11,7 +11,14 @@ qui découpe le texte en petites pages adaptées à l'écran (téléphone, table
 - `livres/<id>/livre.json` : le texte d'un livre (chapitres -> paragraphes).
 - `outils/pdf_vers_livre.py` : convertit un PDF en `livre.json`.
 
-## Ajouter un livre depuis un PDF
+## Ajouter un livre automatiquement (recommandé)
+Sur github.com, ouvre le dossier `a-publier/`, puis *Add file > Upload files* et dépose le PDF.
+Le nom du fichier devient le titre (`Mon titre.pdf`, ou `Mon titre -- Auteur.pdf`).
+GitHub (onglet *Actions*, « Publier les livres ») convertit le livre en 2 à 3 minutes, range le PDF dans `pdf/`
+(jamais mis en ligne) et pousse le résultat ; Netlify le publie dans iZRI.Idlissn.
+Bandeaux sur les yeux : ajoute `livres/<id>/bandeaux-yeux.json` et pousse, le livre est reconverti avec les bandeaux.
+
+## Ajouter un livre à la main depuis un PDF
     python3 outils/pdf_vers_livre.py mon-livre.pdf --id mon-livre --titre "Mon livre" --auteur "Mon nom"
 Il faut : `pip install pypdf pillow`. Les images du PDF sont placées à leur endroit dans le texte, et la première image sert de couverture.
 Relis ensuite `livres/mon-livre/livre.json` : on peut y corriger un paragraphe ou un titre à la main.
