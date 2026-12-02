@@ -2,4 +2,4 @@
 # Les outils de conversion, les PDF et les fichiers de travail ne sont pas mis en ligne.
 [build]
   publish = "."
-  command = "rm -rf outils lancer-site.bat LISEZMOI.md livres/*/bandeaux-yeux.json a-publier pdf .github .livres-publies.txt"
+  command = "rm -rf outils lancer-site.bat LISEZMOI.md README.md livres/*/bandeaux-yeux.json a-publier pdf .github .livres-publies.txt"
