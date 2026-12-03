@@ -4,3 +4,6 @@
 __pycache__/
 .DS_Store
 .livres-publies.txt
+node_modules/
+_site/
+.netlify/

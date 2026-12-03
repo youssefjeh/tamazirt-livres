@@ -1,0 +1,8 @@
+{
+  "name": "izri-site",
+  "private": true,
+  "description": "Site du groupe iZRI. Les fonctions Netlify (netlify/functions) gèrent les avis et la page admin.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

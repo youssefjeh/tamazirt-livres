@@ -1,5 +1,17 @@
 # Netlify : publie le site à chaque push sur main.
-# Les outils de conversion, les PDF et les fichiers de travail ne sont pas mis en ligne.
+# Seules les pages et les dossiers du site sont copiés dans _site (ce qui est mis en ligne).
+# Les outils, les PDF, les fonctions et les fichiers de travail restent privés.
 [build]
-  publish = "."
-  command = "rm -rf outils lancer-site.bat LISEZMOI.md README.md livres/*/bandeaux-yeux.json a-publier pdf .github .livres-publies.txt"
+  publish = "_site"
+  command = "rm -rf _site && mkdir _site && cp -r *.html assets livres _site/ && rm -f _site/livres/*/bandeaux-yeux.json"
+
+# Fonctions des avis (formulaire → attente → page admin → publié)
+[functions]
+  directory = "netlify/functions"
+
+# La page admin ne doit jamais être gardée en cache ni indexée par Google
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"

@@ -32,17 +32,33 @@ function carteAvis(a, fenetre) {
   return d;
 }
 
+// Reviews approved in the admin page (/admin.html) come from Netlify: /api/avis
+const AVIS_EN_LIGNE = {};
+let avisCharges = null;
+function chargerAvisEnLigne() {
+  if (!avisCharges) avisCharges = fetch('/api/avis')
+    .then(r => r.ok ? r.json() : [])
+    .then(l => { (Array.isArray(l) ? l : []).forEach(a => (AVIS_EN_LIGNE[a.fenetre] ||= []).push(a)); })
+    .catch(() => {});
+  return avisCharges;
+}
+
 function listeAvis(id) {
-  const l = AVIS[id] || [];
+  const l = (AVIS_EN_LIGNE[id] || []).concat(AVIS[id] || []);
   return l.length ? l : (avecExemples ? AVIS_EXEMPLES : []);
 }
 
 // <section class="avis" data-avis="window-id"> inside a window page
 function remplirAvis() {
+  afficherAvis();
+  chargerAvisEnLigne().then(afficherAvis);
+}
+function afficherAvis() {
   document.querySelectorAll('section.avis[data-avis]').forEach(sec => {
     const id = sec.dataset.avis;
     const l = listeAvis(id);
     const z = sec.querySelector('.avis-liste');
+    z.innerHTML = ''; sec.querySelector('.avis-moyenne').innerHTML = '';
     if (l.length) {
       const moy = l.reduce((s, a) => s + (a.note || 5), 0) / l.length;
       sec.querySelector('.avis-moyenne').innerHTML = etoiles(Math.round(moy)) +
@@ -59,11 +75,17 @@ function remplirAvis() {
 
 // Home page: general iZRI reviews + the latest reviews of every window, and the review form
 function remplirAvisAccueil() {
+  afficherAvisAccueil();
+  chargerAvisEnLigne().then(afficherAvisAccueil);
+}
+function afficherAvisAccueil() {
   const sec = document.querySelector('section.avis-accueil');
   if (!sec) return;
   const tous = listeAvis('izri').map(a => [a, null]);
   FENETRES.forEach(f => listeAvis(f.id).forEach(a => tous.push([a, f])));
+  tous.sort((x, y) => (y[0].date || '').localeCompare(x[0].date || ''));
   const z = sec.querySelector('.avis-liste');
+  z.innerHTML = '';
   if (!tous.length) z.innerHTML = '<p class="avis-vide">Your words matter to us. Share your experience with iZRI.</p>';
   tous.slice(0, 6).forEach(([a, f]) => {
     const c = carteAvis(a, f ? f.nom : '');
@@ -74,7 +96,8 @@ function remplirAvisAccueil() {
   brancherFormulaire(sec.querySelector('form'));
 }
 
-// Netlify Forms: the form is sent to Netlify, which emails it to you. Nothing is published automatically.
+// Netlify Forms: the form is sent to Netlify. Nothing is published automatically:
+// the review waits in the admin page (/admin.html) until you publish it.
 function brancherFormulaire(form) {
   if (!form || form.dataset.branche) return;
   form.dataset.branche = '1';
