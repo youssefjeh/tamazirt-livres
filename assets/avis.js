@@ -104,7 +104,8 @@ function brancherFormulaire(form) {
   const msg = form.querySelector('.avis-message');
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const local = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
+    // Local preview (lancer-site.bat) cannot send. With « netlify dev » (port 8888) the form works for real.
+    const local = (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '8888') || location.protocol === 'file:';
     if (local) { msg.textContent = 'Preview: the form will send reviews once the site is online (Netlify).'; msg.className = 'avis-message info'; return; }
     const corps = new URLSearchParams(new FormData(form)).toString();
     msg.textContent = 'Sending…'; msg.className = 'avis-message';

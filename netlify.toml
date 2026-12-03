@@ -15,3 +15,8 @@
   [headers.values]
     Cache-Control = "no-store"
     X-Robots-Tag = "noindex, nofollow"
+
+# Test sur ton ordinateur : « npx netlify-cli dev » (voir TESTER-ADMIN.md)
+[dev]
+  publish = "."
+  port = 8888
