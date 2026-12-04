@@ -313,7 +313,7 @@
       }
       msg.textContent = '';
       const insta = fc.instagram.value.trim().replace(/^@+/, '');
-      fc.querySelector('.recu-qui').textContent = insta ? '@' + insta : fc.elements['name'].value.trim();
+      fc.querySelector('.recu-qui').textContent = fc.elements['name'].value.trim();
       const lignes = [
         ['Product', sel.selectedOptions[0].textContent], ['Quantity', fc.quantite.value],
         ['Name', fc.elements['name'].value], ['Phone / WhatsApp', fc.telephone.value], ['Instagram', insta && '@' + insta],
