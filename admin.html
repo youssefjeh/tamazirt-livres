@@ -10,7 +10,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap">
   <link rel="stylesheet" href="assets/style.css?v=22">
   <style>
-    body.admin { padding: 0 16px 80px; }
+    body.admin { padding: 0 16px 80px; background-color: var(--sable);
+      background-image: url("assets/motif-amazigh.svg"); background-size: 160px 160px; background-position: center top; }
+    /* frise amazigh en haut de la page (triangles comme le bord d'un tapis) */
+    body.admin::before { content: ""; display: block; height: 14px; margin: 0 -16px;
+      background:
+        linear-gradient(135deg, var(--safran) 25%, transparent 25%) -7px 0 / 14px 14px,
+        linear-gradient(225deg, var(--safran) 25%, transparent 25%) -7px 0 / 14px 14px,
+        var(--argile); opacity: .85; }
     .admin .tete { max-width: 980px; margin: 0 auto; padding: 28px 0 6px; display: flex; align-items: center; gap: 16px; }
     .admin .tete img { height: 44px; }
     .admin .tete h1 { flex: 1; margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 34px); }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Motif amazigh (tapis / tatouage) : losanges emboîtés, croix et points. Fond de la page admin. -->
+  <g fill="none" stroke="#B08A3E" stroke-opacity=".22" stroke-width="1.2" stroke-linejoin="miter">
+    <path d="M80 0 160 80 80 160 0 80Z"/>
+    <path d="M80 34 126 80 80 126 34 80Z"/>
+    <path d="M80 52 108 80 80 108 52 80Z" stroke-opacity=".16"/>
+    <!-- petites dents sur le losange du milieu -->
+    <path d="M57 57l-6 -6M103 57l6 -6M57 103l-6 6M103 103l6 6" stroke-opacity=".18"/>
+    <!-- croix aux sommets -->
+    <path d="M0 -7V7M-7 0H7M160 -7V7M153 0H167M0 153V167M-7 160H7M160 153V167M153 160H167"/>
+    <!-- motifs X au milieu des côtés -->
+    <path d="M36 36l8 8M44 36l-8 8M116 36l8 8M124 36l-8 8M36 116l8 8M44 116l-8 8M116 116l8 8M124 116l-8 8" stroke-opacity=".18"/>
+  </g>
+  <g fill="#B08A3E" fill-opacity=".2">
+    <path d="M80 72 88 80 80 88 72 80Z"/>
+    <circle cx="80" cy="18" r="1.8"/><circle cx="80" cy="142" r="1.8"/>
+    <circle cx="18" cy="80" r="1.8"/><circle cx="142" cy="80" r="1.8"/>
+  </g>
+</svg>
