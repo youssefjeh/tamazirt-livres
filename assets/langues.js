@@ -104,7 +104,7 @@ const TRAD = {
   'Send my review': ['Envoyer mon avis', 'أرسل رأيي'],
   'Reviews are read before they appear on the site.': ['Les avis sont lus avant d’apparaître sur le site.', 'نقرأ الآراء قبل نشرها على الموقع.'],
   'Sending…': ['Envoi…', 'جارٍ الإرسال…'],
-  'Tanemmirt! Thank you for sharing your experience with iZRI.': ['Tanemmirt ! Merci d’avoir partagé votre expérience avec iZRI.', 'تانميرت! شكراً لمشاركتك تجربتك مع iZRI.'],
+  'Tanemmirt! Your voice is now part of the iZRI story.': ['Tanemmirt ! Votre voix fait désormais partie de l’histoire d’iZRI.', 'تانميرت! صوتك أصبح الآن جزءاً من حكاية iZRI.'],
   'Sorry, it did not work. Please try again, or write to us on Instagram.': ['Désolé, l’envoi n’a pas fonctionné. Réessayez, ou écrivez-nous sur Instagram.', 'عذراً، لم ينجح الإرسال. حاول مجدداً أو راسلنا على إنستغرام.'],
   'Preview: the form will send reviews once the site is online (Netlify).': ['Aperçu : le formulaire enverra les avis une fois le site en ligne (Netlify).', 'معاينة: سيُرسل النموذج الآراء عندما يكون الموقع على الإنترنت (Netlify).'],
   'Leave empty': ['Laisser vide', 'اتركه فارغاً'],

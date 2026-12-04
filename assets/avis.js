@@ -112,7 +112,7 @@ function brancherFormulaire(form) {
     const corps = new URLSearchParams(new FormData(form)).toString();
     msg.textContent = 'Sending…'; msg.className = 'avis-message';
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corps })
-      .then(r => { if (!r.ok) throw 0; form.reset(); msg.textContent = 'Tanemmirt! Thank you for sharing your experience with iZRI.'; msg.className = 'avis-message ok'; })
+      .then(r => { if (!r.ok) throw 0; form.reset(); msg.textContent = 'Tanemmirt! Your voice is now part of the iZRI story.'; msg.className = 'avis-message ok'; })
       .catch(() => { msg.textContent = 'Sorry, it did not work. Please try again, or write to us on Instagram.'; msg.className = 'avis-message erreur'; });
   });
 }
