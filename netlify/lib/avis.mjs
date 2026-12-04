@@ -9,6 +9,8 @@ export const FENETRES = ['izri', 'idlissn', 'tiwllafin', 'akal', 'artisanal', 'c
 export const magasin = (nom = 'avis') => getStore({ name: nom === 'commandes' ? 'commandes' : 'avis', consistency: 'strong' });
 
 const court = (v, max) => String(v ?? '').trim().slice(0, max);
+// Pays : code ISO à 2 lettres (MA, FR…), le nom est affiché dans la langue du lecteur
+const codePays = v => /^[A-Z]{2}$/.test(String(v || '').trim()) ? String(v).trim() : '';
 
 // Transforme les champs du formulaire en avis propre (statut « attente » : pas encore publié).
 export function nettoyer(champs, id, date) {
@@ -18,7 +20,8 @@ export function nettoyer(champs, id, date) {
     id: court(id, 80) || crypto.randomUUID(),
     fenetre,
     nom: court(champs.name || champs.nom, 60),
-    ville: court(champs.ville, 60),
+    ville: court(champs.ville, 80),
+    pays: codePays(champs.pays),
     note,
     texte: court(champs.texte, 800),
     email: court(champs.email, 120),
@@ -36,7 +39,9 @@ export function nettoyerCommande(champs, id, date) {
     nom: court(champs.name || champs.nom, 60),
     instagram: court(champs.instagram, 40).replace(/^@+/, '').replace(/[^A-Za-z0-9._]/g, ''),
     telephone: court(champs.telephone, 30),
-    ville: court(champs.ville, 60),
+    ville: court(champs.ville, 80),
+    pays: codePays(champs.pays),
+    adresse: court(champs.adresse, 200),
     produit,
     quantite: Math.min(50, Math.max(1, parseInt(champs.quantite, 10) || 1)),
     message: court(champs.message, 600),

@@ -4,7 +4,7 @@ import { tousLesAvis, json } from '../lib/avis.mjs';
 export default async () => {
   const l = (await tousLesAvis())
     .filter(a => a.statut === 'publie')
-    .map(({ fenetre, nom, ville, note, texte, date }) => ({ fenetre, nom, ville, note, texte, date }));
+    .map(({ fenetre, nom, ville, pays, note, texte, date }) => ({ fenetre, nom, ville, pays, note, texte, date }));
   return json(l, 200, { 'Cache-Control': 'no-cache' });
 };
 

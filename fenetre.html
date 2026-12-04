@@ -7,7 +7,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=22">
+  <link rel="stylesheet" href="assets/style.css?v=23">
 </head>
 <body class="accueil page-fenetre">
   <nav class="haut">
@@ -50,9 +50,10 @@
           <input type="radio" id="n2" name="note" value="2"><label for="n2" title="2">★</label>
           <input type="radio" id="n1" name="note" value="1"><label for="n1" title="1">★</label>
         </fieldset>
+        <label>Name<input name="name" required maxlength="60"></label>
         <div class="deux-champs">
-          <label>Name<input name="name" required maxlength="60"></label>
-          <label>City <small>(optional)</small><input name="ville" maxlength="60"></label>
+          <label>Country<select name="pays"></select></label>
+          <label>City <small>(optional)</small><input name="ville" maxlength="80" autocomplete="off" placeholder="Start typing…"></label>
         </div>
         <label>Your review<textarea name="texte" required rows="4" maxlength="800"></textarea></label>
         <label>Email <small>(optional, never shown)</small><input type="email" name="email" maxlength="120"></label>
@@ -73,8 +74,9 @@
   <footer class="pied-accueil"></footer>
 
   <script src="assets/izri.js?v=9"></script>
-  <script src="assets/langues.js?v=7"></script>
-  <script src="assets/avis.js?v=8"></script>
+  <script src="assets/langues.js?v=8"></script>
+  <script src="assets/avis.js?v=9"></script>
+  <script src="assets/lieu.js?v=1"></script>
   <script>
     const id = new URLSearchParams(location.search).get('f');
     const f = FENETRES.find(x => x.id === id && !x.lien);

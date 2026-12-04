@@ -28,7 +28,8 @@ function carteAvis(a, fenetre) {
   d.innerHTML = etoiles(a.note || 5) + '<blockquote></blockquote><figcaption><b></b><span></span></figcaption>';
   d.querySelector('blockquote').textContent = '“' + a.texte + '”';
   d.querySelector('b').textContent = a.nom;
-  d.querySelector('figcaption span').textContent = [a.ville, fenetre].filter(Boolean).join(' · ');
+  const lieu = [a.ville, a.pays && typeof nomPays === 'function' ? nomPays(a.pays) : ''].filter(Boolean).join(', ');
+  d.querySelector('figcaption span').textContent = [lieu, fenetre].filter(Boolean).join(' · ');
   return d;
 }
 
@@ -101,6 +102,7 @@ function afficherAvisAccueil() {
 function brancherFormulaire(form) {
   if (!form || form.dataset.branche) return;
   form.dataset.branche = '1';
+  if (typeof brancherLieu === 'function' && form.pays) brancherLieu(form.pays, form.ville);
   const msg = form.querySelector('.avis-message');
   form.addEventListener('submit', e => {
     e.preventDefault();

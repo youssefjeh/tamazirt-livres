@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=22">
+  <link rel="stylesheet" href="assets/style.css?v=23">
   <style>
     body.admin { padding: 0 16px 80px; background-color: var(--sable);
       background-image: url("assets/motif-amazigh.svg"); background-size: 160px 160px; background-position: center top; }
@@ -69,6 +69,7 @@
     .avis-admin .produit b { color: var(--safran); font-weight: 500; }
     .avis-admin .coord { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
     .avis-admin .coord a { color: var(--argile); }
+    .avis-admin .adresse { margin: 4px 0 6px; font-size: 14px; color: #3b342d; overflow-wrap: anywhere; }
     .avis-admin .msg { margin: 10px 0 0; font-size: 15px; color: #3b342d; white-space: pre-line; overflow-wrap: anywhere; }
     [hidden] { display: none !important; }
   </style>
@@ -113,6 +114,7 @@
               vide: 'Aucune nouvelle commande pour le moment.' }
     };
     const $ = s => document.querySelector(s);
+    const pays = c => { try { return c ? new Intl.DisplayNames(['fr'], { type: 'region' }).of(c) : ''; } catch (e) { return c; } };
     let mdp = '';
     try { mdp = sessionStorage.getItem('izri-admin') || ''; } catch (e) {}
     const donnees = { avis: [], commandes: [] };
@@ -196,7 +198,8 @@
       d.querySelector('.date').textContent = dateFr(a.date);
       d.querySelector('blockquote').textContent = '“' + a.texte + '”';
       d.querySelector('.qui b').textContent = a.nom;
-      d.querySelector('.ville').textContent = a.ville ? '· ' + a.ville : '';
+      const lieuA = [a.ville, pays(a.pays)].filter(Boolean).join(', ');
+      d.querySelector('.ville').textContent = lieuA ? '· ' + lieuA : '';
       const m = d.querySelector('.mail');
       if (a.email) { m.textContent = '· ' + a.email; m.href = 'mailto:' + a.email; } else m.remove();
       boutons(d.querySelector('.actions'), 'avis', a, [
@@ -213,6 +216,7 @@
         <div class="haut-carte"><span class="statut"></span><span class="fen">iZRI.Akal</span><span class="date"></span></div>
         <p class="produit"><b></b> × <span class="nb"></span></p>
         <div class="qui"><b class="nom"></b> <span class="ville"></span></div>
+        <p class="adresse"></p>
         <div class="coord"></div>
         <p class="msg"></p>
         <div class="actions"></div>`;
@@ -221,7 +225,10 @@
       d.querySelector('.produit b').textContent = PRODUITS[c.produit] || c.produit;
       d.querySelector('.nb').textContent = c.quantite;
       d.querySelector('.nom').textContent = c.nom;
-      d.querySelector('.ville').textContent = c.ville ? '· ' + c.ville : '';
+      d.querySelector('.ville').textContent = '';
+      const adr = d.querySelector('.adresse');
+      const lieuC = [c.adresse, c.ville, pays(c.pays)].filter(Boolean).join(', ');
+      if (lieuC) adr.textContent = '📍 ' + lieuC; else adr.remove();
       const co = d.querySelector('.coord');
       const lien = (texte, href) => { const a = document.createElement('a'); a.textContent = texte; a.href = href; a.target = '_blank'; a.rel = 'noopener'; co.appendChild(a); };
       if (c.instagram) lien('Instagram : @' + c.instagram, 'https://www.instagram.com/' + encodeURIComponent(c.instagram) + '/');

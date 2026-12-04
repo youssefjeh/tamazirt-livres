@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=22">
+  <link rel="stylesheet" href="assets/style.css?v=23">
 </head>
 <body class="accueil page-salle page-akal">
   <nav class="haut sur-sombre">
@@ -183,9 +183,10 @@
           <input type="radio" id="n2" name="note" value="2"><label for="n2" title="2">★</label>
           <input type="radio" id="n1" name="note" value="1"><label for="n1" title="1">★</label>
         </fieldset>
+        <label>Name<input name="name" required maxlength="60"></label>
         <div class="deux-champs">
-          <label>Name<input name="name" required maxlength="60"></label>
-          <label>City <small>(optional)</small><input name="ville" maxlength="60"></label>
+          <label>Country<select name="pays"></select></label>
+          <label>City <small>(optional)</small><input name="ville" maxlength="80" autocomplete="off" placeholder="Start typing…"></label>
         </div>
         <label>Your review<textarea name="texte" required rows="4" maxlength="800"></textarea></label>
         <label>Email <small>(optional, never shown)</small><input type="email" name="email" maxlength="120"></label>
@@ -221,15 +222,32 @@
           <label>Name<input name="name" required maxlength="60" autocomplete="name"></label>
           <label>Phone / WhatsApp<input name="telephone" type="tel" maxlength="30" autocomplete="tel"></label>
         </div>
-        <div class="deux-champs">
-          <label>Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@your.account" autocapitalize="off" spellcheck="false"></label>
-          <label>City <small>(optional)</small><input name="ville" maxlength="60"></label>
-        </div>
+        <label>Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@your.account" autocapitalize="off" spellcheck="false"></label>
         <p class="avis-note aide">Give us a phone number or your Instagram, so we can confirm your order.</p>
+        <div class="deux-champs">
+          <label>Country<select name="pays" required></select></label>
+          <label>City<input name="ville" required maxlength="80" autocomplete="off" placeholder="Start typing…"></label>
+        </div>
+        <label>Delivery address<input name="adresse" required maxlength="200" autocomplete="street-address" placeholder="Street, number, district…"></label>
         <label>Message <small>(optional)</small><textarea name="message" rows="2" maxlength="600"></textarea></label>
-        <button class="bouton plein" type="submit">Send my order</button>
+        <button class="bouton plein" type="submit">Check my order</button>
         <p class="avis-message" role="status"></p>
         <p class="avis-note">You pay nothing now: we contact you to confirm the price and delivery.</p>
+        <p class="avis-note source">City list: GeoNames (CC BY 4.0)</p>
+      </div>
+      <!-- Receipt: the visitor checks everything before the order is sent -->
+      <div class="etape-recu" hidden>
+        <div class="recu">
+          <p class="recu-azul">Azul <b translate="no" class="recu-qui"></b> !</p>
+          <p class="recu-intro">Here is your order. Please check it before confirming.</p>
+          <dl class="recu-lignes"></dl>
+          <p class="recu-pied">ⵣ iZRI.Akal · Taznakht</p>
+        </div>
+        <div class="boutons-recu">
+          <button class="bouton" type="button" data-modifier>Edit</button>
+          <button class="bouton plein" type="button" data-confirmer>Confirm my order</button>
+        </div>
+        <p class="avis-message" role="status"></p>
       </div>
       <div class="etape-merci" hidden>
         <p class="merci-texte">Thank you! We have received your order.</p>
@@ -242,8 +260,9 @@
   <footer class="pied-accueil"></footer>
 
   <script src="assets/izri.js?v=9"></script>
-  <script src="assets/langues.js?v=7"></script>
-  <script src="assets/avis.js?v=8"></script>
+  <script src="assets/langues.js?v=8"></script>
+  <script src="assets/avis.js?v=9"></script>
+  <script src="assets/lieu.js?v=1"></script>
   <script>
     // ---- Shop details: edit here ----
     const AKAL = {
@@ -283,21 +302,44 @@
     }));
     dlg.querySelectorAll('[data-fermer]').forEach(b => b.onclick = () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    brancherLieu(fc.pays, fc.ville);
+    const etape = n => ['form', 'recu', 'merci'].forEach(x => fc.querySelector('.etape-' + x).hidden = x !== n);
+    // 1. « Check my order » : show the receipt (nothing is sent yet)
     fc.addEventListener('submit', e => {
       e.preventDefault();
-      const msg = fc.querySelector('.avis-message');
+      const msg = fc.querySelector('.etape-form .avis-message');
       if (!fc.telephone.value.trim() && !fc.instagram.value.trim()) {
         msg.textContent = 'Please give a phone number or your Instagram.'; msg.className = 'avis-message erreur'; fc.telephone.focus(); return;
       }
+      msg.textContent = '';
+      const insta = fc.instagram.value.trim().replace(/^@+/, '');
+      fc.querySelector('.recu-qui').textContent = insta ? '@' + insta : fc.elements['name'].value.trim();
+      const lignes = [
+        ['Product', sel.selectedOptions[0].textContent], ['Quantity', fc.quantite.value],
+        ['Name', fc.elements['name'].value], ['Phone / WhatsApp', fc.telephone.value], ['Instagram', insta && '@' + insta],
+        ['Delivery address', [fc.adresse.value, fc.ville.value, nomPays(fc.pays.value)].map(x => x.trim()).filter(Boolean).join(', ')],
+        ['Message', fc.message.value]
+      ];
+      const dl = fc.querySelector('.recu-lignes'); dl.innerHTML = '';
+      lignes.filter(([, v]) => String(v || '').trim()).forEach(([k, v]) => {
+        const dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = k; dd.textContent = String(v).trim(); dd.setAttribute('translate', 'no');
+        dl.append(dt, dd);
+      });
+      etape('recu'); dlg.scrollTop = 0;
+    });
+    fc.querySelector('[data-modifier]').onclick = () => etape('form');
+    // 2. « Confirm my order » : now the order is sent (Netlify Forms → admin page, Orders tab)
+    fc.querySelector('[data-confirmer]').onclick = () => {
+      const msg = fc.querySelector('.etape-recu .avis-message');
       const local = (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '8888') || location.protocol === 'file:';
       if (local) { msg.textContent = 'Preview: the form will send orders once the site is online (Netlify).'; msg.className = 'avis-message info'; return; }
       msg.textContent = 'Sending…'; msg.className = 'avis-message';
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(fc)).toString() })
-        .then(r => { if (!r.ok) throw 0; fc.reset(); msg.textContent = '';
-          fc.querySelector('.etape-form').hidden = true; fc.querySelector('.etape-merci').hidden = false; })
+        .then(r => { if (!r.ok) throw 0; fc.reset(); remplirPays(fc.pays); msg.textContent = ''; etape('merci'); })
         .catch(() => { msg.textContent = 'Sorry, it did not work. Please try again, or write to us on Instagram.'; msg.className = 'avis-message erreur'; });
-    });
-    dlg.addEventListener('close', () => { fc.querySelector('.etape-form').hidden = false; fc.querySelector('.etape-merci').hidden = true; });
+    };
+    dlg.addEventListener('close', () => etape('form'));
     remplirFenetres(); remplirPied(); remplirAvis();
 
     // Apparition douce des blocs au défilement

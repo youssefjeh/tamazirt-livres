@@ -563,3 +563,19 @@ dialog.commande .etape-merci .bouton { margin-top: 18px; }
 @media (max-width: 560px) { dialog.commande .deux-champs { grid-template-columns: 1fr; } }
 .choix-commande { display: flex; flex-wrap: wrap; gap: 12px; }
 dialog.commande .aide { margin: -6px 0 16px; }
+/* ---------- Order receipt (Akal) ---------- */
+dialog.commande .recu { border: 1px dashed rgba(176,132,99,.6); background: var(--creme); padding: 22px 22px 16px; position: relative; }
+dialog.commande .recu::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: linear-gradient(135deg, var(--safran) 25%, transparent 25%) -3px 0 / 6px 6px, linear-gradient(225deg, var(--safran) 25%, transparent 25%) -3px 0 / 6px 6px; opacity: .6; }
+dialog.commande .recu-azul { font-family: var(--display); font-size: 28px; margin: 6px 0 4px; }
+dialog.commande .recu-azul b { color: var(--safran); font-weight: 500; }
+dialog.commande .recu-intro { font-size: 14px; color: #6b6158; margin: 0 0 16px; }
+dialog.commande .recu-lignes { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; font-size: 15px; }
+dialog.commande .recu-lignes dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--argile); padding-top: 3px; }
+dialog.commande .recu-lignes dd { margin: 0; color: var(--charbon); overflow-wrap: anywhere; white-space: pre-line; }
+dialog.commande .recu-pied { margin: 18px 0 0; padding-top: 12px; border-top: 1px dashed rgba(176,132,99,.5); text-align: center; font-size: 12px; letter-spacing: .2em; color: var(--argile); }
+dialog.commande .boutons-recu { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+dialog.commande .source { font-size: 11px; opacity: .7; }
+@media (max-width: 560px) { dialog.commande .recu-lignes { grid-template-columns: 1fr; gap: 2px; } dialog.commande .recu-lignes dd { margin-bottom: 8px; } }
+.avis-ecrire select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px 12px; border: 1px solid #ddd5c5; background: var(--creme); font: 16px var(--texte); color: var(--charbon); border-radius: 0; }
+.avis-ecrire select:focus { outline: none; border-color: var(--safran); }
