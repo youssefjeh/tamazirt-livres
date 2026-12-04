@@ -588,3 +588,5 @@ dialog.commande .source { font-size: 11px; opacity: .7; }
 .lieu-menu li { padding: 9px 14px; font: 15px var(--texte); color: var(--charbon); cursor: pointer; border-left: 3px solid transparent; }
 .lieu-menu li:hover, .lieu-menu li.actif { background: rgba(201,162,77,.22); border-left-color: var(--safran); }
 .lieu-menu::-webkit-scrollbar { width: 8px; } .lieu-menu::-webkit-scrollbar-thumb { background: rgba(176,132,99,.5); }
+.avis-ecrire .champ-pays { cursor: pointer; padding-right: 34px !important;
+  background: var(--creme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B08463' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center !important; }

@@ -27,15 +27,12 @@ function chargerVilles(code) {
   return VILLES_CACHE[code];
 }
 
-// Liste des villes : notre propre menu (aux couleurs du site), pas celui du navigateur.
+// Listes des pays et des villes : notre propre menu (aux couleurs du site), pas celui du navigateur.
 const sansAccents = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-// sel = <select name="pays">, champ = <input name="ville">
-function brancherLieu(sel, champ) {
-  if (!sel || !champ) return;
-  sel.setAttribute('translate', 'no');
-  champ.removeAttribute('list');
-  champ.setAttribute('autocomplete', 'izri-ville'); // un nom inconnu : Chrome n'ouvre pas son propre menu d'adresses par-dessus
+// Menu décoré sous un champ texte. trouver(q) rend la liste des textes à proposer, choisir(texte) est appelé au clic / Entrée.
+function menuDecore(champ, trouver, choisir, aOuverture) {
+  champ.setAttribute('autocomplete', 'izri-' + (champ.name || 'pays')); // un nom inconnu : Chrome n'ouvre pas son propre menu par-dessus
   champ.setAttribute('role', 'combobox');
   champ.setAttribute('aria-autocomplete', 'list');
   champ.setAttribute('aria-expanded', 'false');
@@ -46,9 +43,7 @@ function brancherLieu(sel, champ) {
   const menu = document.createElement('ul');
   menu.className = 'lieu-menu'; menu.setAttribute('role', 'listbox'); menu.setAttribute('translate', 'no'); menu.hidden = true;
   boite.appendChild(menu);
-  let villes = [], choix = -1;
-
-  const charger = () => chargerVilles(sel.value).then(l => { villes = l.map(v => [v, sansAccents(v)]); });
+  let choix = -1;
   const fermer = () => { menu.hidden = true; choix = -1; champ.setAttribute('aria-expanded', 'false'); };
   const marquer = i => {
     const items = menu.children;
@@ -56,38 +51,75 @@ function brancherLieu(sel, champ) {
     choix = i;
     if (items[i]) { items[i].classList.add('actif'); items[i].scrollIntoView({ block: 'nearest' }); }
   };
-  const ouvrir = () => {
-    const q = sansAccents(champ.value.trim());
-    // d'abord les villes qui commencent par le texte, puis celles qui le contiennent (les plus grandes en premier)
-    const debut = [], dedans = [];
-    for (const [v, n] of villes) {
-      if (!q || n.startsWith(q)) debut.push(v); else if (n.includes(q)) dedans.push(v);
-      if (debut.length >= 60) break;
-    }
-    const l = debut.concat(dedans).slice(0, 60);
+  const prendre = v => { fermer(); choisir(v); };
+  const ouvrir = (tout) => {
+    const l = trouver(tout ? '' : sansAccents(champ.value.trim()));
     menu.innerHTML = ''; choix = -1;
     if (!l.length) { fermer(); return; }
     l.forEach(v => {
       const li = document.createElement('li');
       li.setAttribute('role', 'option'); li.textContent = v;
-      li.addEventListener('mousedown', e => { e.preventDefault(); champ.value = v; fermer(); });
+      li.addEventListener('mousedown', e => { e.preventDefault(); prendre(v); });
       menu.appendChild(li);
     });
     menu.hidden = false; champ.setAttribute('aria-expanded', 'true');
   };
-
-  champ.addEventListener('focus', () => charger().then(ouvrir));
-  champ.addEventListener('input', () => charger().then(ouvrir));
-  champ.addEventListener('blur', () => setTimeout(fermer, 120));
+  const avant = aOuverture || (() => Promise.resolve());
+  champ.addEventListener('focus', () => avant().then(() => ouvrir(champ.dataset.tout === '1')));
+  champ.addEventListener('click', () => { if (menu.hidden) avant().then(() => ouvrir(champ.dataset.tout === '1')); });
+  champ.addEventListener('input', () => { champ.dataset.tout = ''; avant().then(() => ouvrir(false)); });
+  champ.addEventListener('blur', () => setTimeout(() => { fermer(); champ.dispatchEvent(new Event('fini')); }, 120));
   champ.addEventListener('keydown', e => {
     const n = menu.children.length;
-    if (e.key === 'ArrowDown') { e.preventDefault(); if (menu.hidden) ouvrir(); else marquer(Math.min(n - 1, choix + 1)); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (menu.hidden) ouvrir(champ.dataset.tout === '1'); else marquer(Math.min(n - 1, choix + 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); marquer(Math.max(0, choix - 1)); }
-    else if (e.key === 'Enter' && !menu.hidden && choix >= 0) { e.preventDefault(); champ.value = menu.children[choix].textContent; fermer(); }
+    else if (e.key === 'Enter' && !menu.hidden && choix >= 0) { e.preventDefault(); prendre(menu.children[choix].textContent); }
     else if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); e.stopPropagation(); fermer(); }
   });
+}
+
+// Filtre : d'abord ce qui commence par le texte, puis ce qui le contient (dans l'ordre de la liste)
+function filtrer(liste, q, max) {
+  const debut = [], dedans = [];
+  for (const [v, n] of liste) {
+    if (!q || n.startsWith(q)) debut.push(v); else if (n.includes(q)) dedans.push(v);
+    if (debut.length >= max) break;
+  }
+  return debut.concat(dedans).slice(0, max);
+}
+
+// sel = <select name="pays"> (caché, garde le code du pays pour le formulaire), champ = <input name="ville">
+function brancherLieu(sel, champ) {
+  if (!sel || !champ) return;
+  sel.setAttribute('translate', 'no');
+  champ.removeAttribute('list');
   remplirPays(sel);
+
+  // --- Pays : champ texte décoré à la place du menu du navigateur ---
+  sel.style.display = 'none'; sel.tabIndex = -1;
+  const champPays = document.createElement('input');
+  champPays.type = 'text'; champPays.className = 'champ-pays'; champPays.setAttribute('translate', 'no');
+  champPays.setAttribute('aria-label', 'Country'); champPays.dataset.tout = '1';
+  sel.after(champPays);
+  const nomActuel = () => sel.selectedOptions[0] ? sel.selectedOptions[0].text : '';
+  const afficherPays = () => { champPays.value = nomActuel(); champPays.dataset.tout = '1'; };
+  const listePays = () => [...sel.options].map(o => [o.text, sansAccents(o.text)]);
+  menuDecore(champPays, q => filtrer(listePays(), q, 250), nom => {
+    const o = [...sel.options].find(x => x.text === nom);
+    if (o && o.value !== sel.value) { sel.value = o.value; sel.dispatchEvent(new Event('change')); }
+    afficherPays();
+  });
+  champPays.addEventListener('focus', () => champPays.select());
+  champPays.addEventListener('fini', afficherPays); // texte incomplet : on remet le pays choisi
+  afficherPays();
+
+  // --- Ville : liste du pays choisi, mais on peut aussi écrire une autre ville ---
+  let villes = [];
+  const charger = () => chargerVilles(sel.value).then(l => { villes = l.map(v => [v, sansAccents(v)]); });
+  menuDecore(champ, q => filtrer(villes, q, 60), v => { champ.value = v; }, charger);
+
   sel.addEventListener('change', () => { champ.value = ''; charger(); });
-  document.addEventListener('langue', () => remplirPays(sel));
+  sel.form && sel.form.addEventListener('reset', () => setTimeout(() => { remplirPays(sel); afficherPays(); }));
+  document.addEventListener('langue', () => { remplirPays(sel); afficherPays(); });
   charger();
 }
