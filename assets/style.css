@@ -590,3 +590,6 @@ dialog.commande .source { font-size: 11px; opacity: .7; }
 .lieu-menu::-webkit-scrollbar { width: 8px; } .lieu-menu::-webkit-scrollbar-thumb { background: rgba(176,132,99,.5); }
 .avis-ecrire .champ-pays { cursor: pointer; padding-right: 34px !important;
   background: var(--creme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B08463' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center !important; }
+/* Review thank-you message in vintage writing */
+.avis-message.ok { font-family: "IM Fell English", var(--display); font-style: italic; font-size: 22px; line-height: 1.4; color: #6b4a2b; }
+[lang="ar"] .avis-message.ok { font-family: "Aref Ruqaa", "Amiri", serif; font-style: normal; }
