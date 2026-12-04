@@ -27,23 +27,67 @@ function chargerVilles(code) {
   return VILLES_CACHE[code];
 }
 
-// sel = <select name="pays">, champ = <input name="ville" list="...">
+// Liste des villes : notre propre menu (aux couleurs du site), pas celui du navigateur.
+const sansAccents = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// sel = <select name="pays">, champ = <input name="ville">
 function brancherLieu(sel, champ) {
   if (!sel || !champ) return;
   sel.setAttribute('translate', 'no');
-  let liste = document.getElementById(champ.getAttribute('list'));
-  if (!liste) { liste = document.createElement('datalist'); liste.id = 'villes-' + Math.random().toString(36).slice(2); champ.after(liste); champ.setAttribute('list', liste.id); }
-  const majVilles = () => chargerVilles(sel.value).then(l => {
-    if (sel.dataset.villesDe === sel.value) return;
-    sel.dataset.villesDe = sel.value;
-    liste.innerHTML = '';
-    const f = document.createDocumentFragment();
-    l.forEach(v => { const o = document.createElement('option'); o.value = v; f.appendChild(o); });
-    liste.appendChild(f);
+  champ.removeAttribute('list');
+  champ.setAttribute('autocomplete', 'izri-ville'); // un nom inconnu : Chrome n'ouvre pas son propre menu d'adresses par-dessus
+  champ.setAttribute('role', 'combobox');
+  champ.setAttribute('aria-autocomplete', 'list');
+  champ.setAttribute('aria-expanded', 'false');
+  const boite = document.createElement('div');
+  boite.className = 'lieu-boite';
+  champ.parentNode.insertBefore(boite, champ);
+  boite.appendChild(champ);
+  const menu = document.createElement('ul');
+  menu.className = 'lieu-menu'; menu.setAttribute('role', 'listbox'); menu.setAttribute('translate', 'no'); menu.hidden = true;
+  boite.appendChild(menu);
+  let villes = [], choix = -1;
+
+  const charger = () => chargerVilles(sel.value).then(l => { villes = l.map(v => [v, sansAccents(v)]); });
+  const fermer = () => { menu.hidden = true; choix = -1; champ.setAttribute('aria-expanded', 'false'); };
+  const marquer = i => {
+    const items = menu.children;
+    if (choix >= 0 && items[choix]) items[choix].classList.remove('actif');
+    choix = i;
+    if (items[i]) { items[i].classList.add('actif'); items[i].scrollIntoView({ block: 'nearest' }); }
+  };
+  const ouvrir = () => {
+    const q = sansAccents(champ.value.trim());
+    // d'abord les villes qui commencent par le texte, puis celles qui le contiennent (les plus grandes en premier)
+    const debut = [], dedans = [];
+    for (const [v, n] of villes) {
+      if (!q || n.startsWith(q)) debut.push(v); else if (n.includes(q)) dedans.push(v);
+      if (debut.length >= 60) break;
+    }
+    const l = debut.concat(dedans).slice(0, 60);
+    menu.innerHTML = ''; choix = -1;
+    if (!l.length) { fermer(); return; }
+    l.forEach(v => {
+      const li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.textContent = v;
+      li.addEventListener('mousedown', e => { e.preventDefault(); champ.value = v; fermer(); });
+      menu.appendChild(li);
+    });
+    menu.hidden = false; champ.setAttribute('aria-expanded', 'true');
+  };
+
+  champ.addEventListener('focus', () => charger().then(ouvrir));
+  champ.addEventListener('input', () => charger().then(ouvrir));
+  champ.addEventListener('blur', () => setTimeout(fermer, 120));
+  champ.addEventListener('keydown', e => {
+    const n = menu.children.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (menu.hidden) ouvrir(); else marquer(Math.min(n - 1, choix + 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marquer(Math.max(0, choix - 1)); }
+    else if (e.key === 'Enter' && !menu.hidden && choix >= 0) { e.preventDefault(); champ.value = menu.children[choix].textContent; fermer(); }
+    else if (e.key === 'Escape' && !menu.hidden) { e.preventDefault(); e.stopPropagation(); fermer(); }
   });
   remplirPays(sel);
-  sel.addEventListener('change', () => { champ.value = ''; majVilles(); });
-  champ.addEventListener('focus', majVilles, { once: true });
+  sel.addEventListener('change', () => { champ.value = ''; charger(); });
   document.addEventListener('langue', () => remplirPays(sel));
-  majVilles();
+  charger();
 }

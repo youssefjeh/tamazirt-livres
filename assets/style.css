@@ -579,3 +579,12 @@ dialog.commande .source { font-size: 11px; opacity: .7; }
 @media (max-width: 560px) { dialog.commande .recu-lignes { grid-template-columns: 1fr; gap: 2px; } dialog.commande .recu-lignes dd { margin-bottom: 8px; } }
 .avis-ecrire select { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px 12px; border: 1px solid #ddd5c5; background: var(--creme); font: 16px var(--texte); color: var(--charbon); border-radius: 0; }
 .avis-ecrire select:focus { outline: none; border-color: var(--safran); }
+/* ---------- City list (our own menu, site colours) ---------- */
+.lieu-boite { position: relative; }
+.lieu-menu { position: absolute; z-index: 30; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 4px 0; list-style: none;
+  max-height: 240px; overflow-y: auto; background: var(--creme); border: 1px solid var(--safran);
+  box-shadow: 0 14px 30px -12px rgba(0,0,0,.35); text-transform: none; letter-spacing: 0;
+  background-image: url("motif-amazigh.svg"); background-size: 120px 120px; }
+.lieu-menu li { padding: 9px 14px; font: 15px var(--texte); color: var(--charbon); cursor: pointer; border-left: 3px solid transparent; }
+.lieu-menu li:hover, .lieu-menu li.actif { background: rgba(201,162,77,.22); border-left-color: var(--safran); }
+.lieu-menu::-webkit-scrollbar { width: 8px; } .lieu-menu::-webkit-scrollbar-thumb { background: rgba(176,132,99,.5); }
