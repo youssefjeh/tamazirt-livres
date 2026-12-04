@@ -236,10 +236,8 @@ const SANS_TRAD = 'script, style, .page, .mesure, #listeChap, #titre, .grille .m
 
 let langue = 'en';
 try { langue = localStorage.getItem('langue') || ''; } catch (e) {}
-if (!LANGUES[langue]) {
-  const n = (navigator.language || 'en').slice(0, 2);
-  langue = LANGUES[n] ? n : 'en';
-}
+// English by default; only a language the visitor chose themselves is kept.
+if (!LANGUES[langue]) langue = 'en';
 
 const ORIG_TEXTE = new WeakMap(), ORIG_HTML = new WeakMap(), ORIG_ATTR = new WeakMap();
 let titreOrig = null, titrePose = null, observateur = null;
