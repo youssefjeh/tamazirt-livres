@@ -30,3 +30,9 @@ Couverture optionnelle : mets une image dans `livres/mon-livre/` et ajoute `"cou
 ## Héberger
 N'importe quel hébergeur de fichiers statiques : GitHub Pages, Netlify, Cloudflare Pages,
 Vercel, ou un simple serveur (nginx/Apache). Il suffit d'envoyer tout le dossier.
+
+## Avis des visiteurs (page admin)
+
+- Les avis envoyés par le formulaire arrivent « en attente » sur https://izri-grp.netlify.app/admin.html
+- Mot de passe : variable `ADMIN_MOT_DE_PASSE` dans Netlify (Manage → Environment variables). Après l'avoir changé, il faut redéployer le site.
+- Tester sur ton PC : double-clic sur `tester-admin.bat` (mot de passe de test dans le fichier `.env`).
