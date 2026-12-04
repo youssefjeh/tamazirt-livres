@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=19">
+  <link rel="stylesheet" href="assets/style.css?v=22">
 </head>
 <body class="accueil page-salle page-akal">
   <nav class="haut sur-sombre">
@@ -28,7 +28,8 @@
       <p class="intro">iZRI saffron, picked by hand at dawn at the foot of Jbel Siroua, dried slowly and packed with care. A gift of our land, from our families to your table.</p>
       <div class="boutons">
         <a class="bouton plein" href="#safran">Discover the saffron</a>
-        <a class="bouton" data-lien="message" href="#" target="_blank" rel="noopener">Order by message</a>
+        <a class="bouton" href="#commande" data-commande>Order on the site</a>
+        <a class="bouton" data-lien="message" href="#" target="_blank" rel="noopener">Order on Instagram</a>
       </div>
     </div>
     <div class="defile" aria-hidden="true"></div>
@@ -82,7 +83,10 @@
           <h3>Formats</h3>
           <div class="formats" id="formats"></div>
           <p class="note-prix" id="note-prix"></p>
-          <a class="bouton plein sombre-txt" data-lien="message" href="#" target="_blank" rel="noopener">Order by message on Instagram</a>
+          <div class="choix-commande">
+            <a class="bouton plein sombre-txt" href="#commande" data-commande>Order on the site</a>
+            <a class="bouton sombre-txt" data-lien="message" href="#" target="_blank" rel="noopener">Order by message on Instagram</a>
+          </div>
         </div>
       </div>
     </div>
@@ -199,10 +203,46 @@
     <div class="fenetres" data-fenetres="" data-sauf="akal"></div>
   </section>
 
+
+  <!-- Order form: saved for the admin page (/admin.html → Orders), then the visitor continues on Instagram -->
+  <dialog class="commande" id="commande" aria-labelledby="commande-titre">
+    <form name="commande" method="POST" data-netlify="true" netlify-honeypot="pot-de-miel" class="avis-ecrire">
+      <button type="button" class="fermer" aria-label="Close" data-fermer>×</button>
+      <p class="surtitre">iZRI.Akal</p>
+      <h2 id="commande-titre">Order the <em>saffron</em></h2>
+      <div class="etape-form">
+        <input type="hidden" name="form-name" value="commande">
+        <p class="cache"><label>Leave empty <input name="pot-de-miel"></label></p>
+        <div class="deux-champs">
+          <label>Product<select name="produit" id="commande-produit"></select></label>
+          <label>Quantity<input type="number" name="quantite" value="1" min="1" max="50" required></label>
+        </div>
+        <div class="deux-champs">
+          <label>Name<input name="name" required maxlength="60" autocomplete="name"></label>
+          <label>Phone / WhatsApp<input name="telephone" type="tel" maxlength="30" autocomplete="tel"></label>
+        </div>
+        <div class="deux-champs">
+          <label>Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@your.account" autocapitalize="off" spellcheck="false"></label>
+          <label>City <small>(optional)</small><input name="ville" maxlength="60"></label>
+        </div>
+        <p class="avis-note aide">Give us a phone number or your Instagram, so we can confirm your order.</p>
+        <label>Message <small>(optional)</small><textarea name="message" rows="2" maxlength="600"></textarea></label>
+        <button class="bouton plein" type="submit">Send my order</button>
+        <p class="avis-message" role="status"></p>
+        <p class="avis-note">You pay nothing now: we contact you to confirm the price and delivery.</p>
+      </div>
+      <div class="etape-merci" hidden>
+        <p class="merci-texte">Thank you! We have received your order.</p>
+        <p class="avis-note">We will contact you very soon to confirm the price and delivery.</p>
+        <button class="bouton plein" type="button" data-fermer>Close</button>
+      </div>
+    </form>
+  </dialog>
+
   <footer class="pied-accueil"></footer>
 
   <script src="assets/izri.js?v=9"></script>
-  <script src="assets/langues.js?v=5"></script>
+  <script src="assets/langues.js?v=7"></script>
   <script src="assets/avis.js?v=8"></script>
   <script>
     // ---- Shop details: edit here ----
@@ -230,6 +270,34 @@
       zf.appendChild(d);
     });
     document.getElementById('note-prix').textContent = AKAL.notePrix;
+
+    // ---- Order form (Netlify Forms → admin page, Orders tab) ----
+    const dlg = document.getElementById('commande'), fc = dlg.querySelector('form');
+    const sel = document.getElementById('commande-produit');
+    AKAL.formats.forEach(f => sel.add(new Option('Saffron ' + f.poids + (f.prix ? ' · ' + f.prix : ''), 'Saffron ' + f.poids)));
+    sel.add(new Option('Other (see message)', 'Other'));
+    // Two choices for the visitor: « Order on the site » (this form) or « Order on Instagram » (direct message)
+    document.querySelectorAll('[data-commande]').forEach(a => a.addEventListener('click', e => {
+      if (typeof dlg.showModal !== 'function') return;
+      e.preventDefault(); dlg.showModal();
+    }));
+    dlg.querySelectorAll('[data-fermer]').forEach(b => b.onclick = () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    fc.addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = fc.querySelector('.avis-message');
+      if (!fc.telephone.value.trim() && !fc.instagram.value.trim()) {
+        msg.textContent = 'Please give a phone number or your Instagram.'; msg.className = 'avis-message erreur'; fc.telephone.focus(); return;
+      }
+      const local = (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '8888') || location.protocol === 'file:';
+      if (local) { msg.textContent = 'Preview: the form will send orders once the site is online (Netlify).'; msg.className = 'avis-message info'; return; }
+      msg.textContent = 'Sending…'; msg.className = 'avis-message';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(fc)).toString() })
+        .then(r => { if (!r.ok) throw 0; fc.reset(); msg.textContent = '';
+          fc.querySelector('.etape-form').hidden = true; fc.querySelector('.etape-merci').hidden = false; })
+        .catch(() => { msg.textContent = 'Sorry, it did not work. Please try again, or write to us on Instagram.'; msg.className = 'avis-message erreur'; });
+    });
+    dlg.addEventListener('close', () => { fc.querySelector('.etape-form').hidden = false; fc.querySelector('.etape-merci').hidden = true; });
     remplirFenetres(); remplirPied(); remplirAvis();
 
     // Apparition douce des blocs au défilement

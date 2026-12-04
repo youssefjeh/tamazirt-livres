@@ -56,6 +56,29 @@ const TRAD = {
   'For all the news of the iZRI group — new books, products and events — visit our Instagram page.': ['Pour toutes les nouveautés du groupe iZRI (nouveaux livres, produits et événements), rendez-vous sur notre page Instagram.', 'لمتابعة كل جديد مجموعة iZRI، من كتب ومنتجات وفعاليات، زوروا صفحتنا على إنستغرام.'],
   'Visit @izri_grp': ['Visiter @izri_grp', 'زيارة @izri_grp'],
 
+  // ----- order form (Akal) -----
+  'Order the <em>saffron</em>': ['Commander le <em>safran</em>', 'اطلب <em>الزعفران</em>'],
+  'Product': ['Produit', 'المنتج'],
+  'Quantity': ['Quantité', 'الكمية'],
+  'Instagram': ['Instagram', 'إنستغرام'],
+  'Phone / WhatsApp': ['Téléphone / WhatsApp', 'الهاتف / واتساب'],
+  'Message': ['Message', 'رسالة'],
+  'Send my order': ['Envoyer ma commande', 'أرسل طلبي'],
+  'We answer every order by message on Instagram.': ['Nous répondons à chaque commande par message sur Instagram.', 'نردّ على كل طلب برسالة على إنستغرام.'],
+  'Or write to us directly': ['Ou écrivez-nous directement', 'أو راسلونا مباشرة'],
+  'Thank you! We have received your order.': ['Merci ! Nous avons bien reçu votre commande.', 'شكراً لك! لقد استلمنا طلبك.'],
+  'To confirm it faster, send us a little message on Instagram.': ['Pour la confirmer plus vite, envoyez-nous un petit message sur Instagram.', 'لتأكيده بسرعة، أرسل لنا رسالة قصيرة على إنستغرام.'],
+  'Close': ['Fermer', 'إغلاق'],
+  'Order on the site': ['Commander sur le site', 'اطلب عبر الموقع'],
+  'Order on Instagram': ['Commander sur Instagram', 'اطلب عبر إنستغرام'],
+  'Give us a phone number or your Instagram, so we can confirm your order.': ['Donnez-nous un numéro de téléphone ou votre Instagram, pour que nous puissions confirmer votre commande.', 'اترك لنا رقم هاتفك أو حسابك على إنستغرام لنؤكد طلبك.'],
+  'You pay nothing now: we contact you to confirm the price and delivery.': ['Vous ne payez rien maintenant : nous vous contactons pour confirmer le prix et la livraison.', 'لا تدفع شيئاً الآن: سنتواصل معك لتأكيد السعر والتوصيل.'],
+  'We will contact you very soon to confirm the price and delivery.': ['Nous vous contactons très vite pour confirmer le prix et la livraison.', 'سنتواصل معك قريباً جداً لتأكيد السعر والتوصيل.'],
+  'Please give a phone number or your Instagram.': ['Merci d’indiquer un numéro de téléphone ou votre Instagram.', 'يرجى ترك رقم هاتف أو حسابك على إنستغرام.'],
+  'Continue on Instagram': ['Continuer sur Instagram', 'المتابعة على إنستغرام'],
+  'Other (see message)': ['Autre (voir le message)', 'أخرى (انظر الرسالة)'],
+  'Preview: the form will send orders once the site is online (Netlify).': ['Aperçu : le formulaire enverra les commandes une fois le site en ligne (Netlify).', 'معاينة: سيُرسل النموذج الطلبات عندما يكون الموقع على الإنترنت (Netlify).'],
+
   // ----- reviews -----
   'Voices': ['Témoignages', 'أصوات'],
   'What they <em>say</em>': ['Ce qu’ils en <em>disent</em>', 'ماذا <em>يقولون</em>'],
@@ -196,7 +219,8 @@ const TRAD = {
 // Texts that contain a number
 const MOTIFS = [
   [/^(\d+)% read$/, ['$1 % lu', 'قُرئ $1%']],
-  [/^([\d.]+) \/ 5 · (\d+) reviews?$/, ['$1 / 5 · $2 avis', '$1 / 5 · $2 رأي']]
+  [/^([\d.]+) \/ 5 · (\d+) reviews?$/, ['$1 / 5 · $2 avis', '$1 / 5 · $2 رأي']],
+  [/^Saffron (\d+ g)( · .+)?$/, ['Safran $1$2', 'زعفران $1$2']]
 ];
 
 const SANS_TRAD = 'script, style, .page, .mesure, #listeChap, #titre, .grille .meta .n, .couverture, .avis-carte, [translate="no"]';

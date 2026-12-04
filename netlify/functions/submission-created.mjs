@@ -1,15 +1,26 @@
-// Netlify lance cette fonction toute seule à chaque avis envoyé (et vérifié, pas spam) par le formulaire « avis ».
-// L'avis est rangé « en attente » : il n'apparaît sur le site qu'après validation dans la page admin.
-import { magasin, nettoyer } from '../lib/avis.mjs';
+// Netlify lance cette fonction toute seule à chaque formulaire envoyé (et vérifié, pas spam).
+// - formulaire « avis » : rangé « en attente », visible sur le site seulement après validation dans /admin.html
+// - formulaire « commande » (page Akal) : rangé « nouvelle » dans l'onglet Commandes de /admin.html
+import { magasin, nettoyer, nettoyerCommande } from '../lib/avis.mjs';
 
 export default async (req) => {
   const corps = await req.json().catch(() => ({}));
   const p = corps.payload || corps;
-  if ((p.form_name || p.data?.['form-name']) !== 'avis') return new Response('ignoré');
   const champs = p.data || {};
+  const formulaire = p.form_name || champs['form-name'];
   if (champs['pot-de-miel']) return new Response('ignoré');
-  const avis = nettoyer(champs, p.id, p.created_at);
-  if (!avis.nom || !avis.texte) return new Response('incomplet');
-  await magasin().setJSON(avis.id, avis);
-  return new Response('ok');
+
+  if (formulaire === 'avis') {
+    const avis = nettoyer(champs, p.id, p.created_at);
+    if (!avis.nom || !avis.texte) return new Response('incomplet');
+    await magasin('avis').setJSON(avis.id, avis);
+    return new Response('ok');
+  }
+  if (formulaire === 'commande') {
+    const c = nettoyerCommande(champs, p.id, p.created_at);
+    if (!c.nom || (!c.instagram && !c.telephone)) return new Response('incomplet');
+    await magasin('commandes').setJSON(c.id, c);
+    return new Response('ok');
+  }
+  return new Response('ignoré');
 };

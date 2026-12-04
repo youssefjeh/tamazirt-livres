@@ -547,3 +547,19 @@ html[dir="rtl"] .avis-carte::before { right: auto; left: 18px; }
 html[dir="rtl"] .avis-ecrire form { text-align: right; }
 html[dir="rtl"] .ornement span:first-child { transform: scaleX(-1); } html[dir="rtl"] .ornement span:last-child { transform: none; }
 @media (max-width: 560px) { html[dir="rtl"] .page-akal .heros-akal .contenu { margin: 0; } }
+
+/* ---------- Order form (Akal) ---------- */
+dialog.commande { border: 0; padding: 0; background: transparent; width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; }
+dialog.commande::backdrop { background: rgba(13,13,13,.6); }
+dialog.commande form { position: relative; margin: 0; max-width: none; background: #fff; border: 1px solid rgba(201,162,77,.4); padding: 30px clamp(18px, 4vw, 36px) 26px; text-align: left; }
+dialog.commande h2 { font-family: var(--display); font-weight: 400; font-size: 32px; margin: 0 0 22px; color: var(--charbon); }
+dialog.commande h2 em { color: var(--safran); }
+dialog.commande .surtitre { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--safran); margin: 0 0 6px; }
+dialog.commande select { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid #ddd5c5; background: var(--creme); font: 16px var(--texte); color: var(--charbon); border-radius: 0; }
+dialog.commande .fermer { position: absolute; top: 10px; right: 12px; border: 0 !important; background: none; font-size: 30px; line-height: 1; color: var(--argile); cursor: pointer; }
+dialog.commande .avis-note a { color: var(--argile); }
+dialog.commande .merci-texte { font-family: "IM Fell English", var(--display); font-style: italic; font-size: 22px; margin: 0 0 6px; }
+dialog.commande .etape-merci .bouton { margin-top: 18px; }
+@media (max-width: 560px) { dialog.commande .deux-champs { grid-template-columns: 1fr; } }
+.choix-commande { display: flex; flex-wrap: wrap; gap: 12px; }
+dialog.commande .aide { margin: -6px 0 16px; }

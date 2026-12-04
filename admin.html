@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo-izri.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@400;500&family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=19">
+  <link rel="stylesheet" href="assets/style.css?v=22">
   <style>
     body.admin { padding: 0 16px 80px; }
     .admin .tete { max-width: 980px; margin: 0 auto; padding: 28px 0 6px; display: flex; align-items: center; gap: 16px; }
@@ -48,6 +48,21 @@
     .b-supprimer { border-color: #c9a9a0 !important; color: #a3361b; }
     .b-supprimer.confirmer { background: #a3361b !important; color: #fff; border-color: #a3361b !important; }
     .vide-admin { text-align: center; color: #6b6158; font-family: "IM Fell English", var(--display); font-style: italic; font-size: 20px; padding: 40px 0; }
+    .rubriques { max-width: 980px; margin: 0 auto 18px; display: flex; justify-content: center; gap: 28px; }
+    .rubriques button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 2px; cursor: pointer;
+      font-family: var(--display); font-size: 24px; color: #8a8174; }
+    .rubriques button.actif { color: var(--charbon); border-bottom-color: var(--safran); }
+    .rubriques sup { font-family: var(--texte); font-size: 11px; background: #a3361b; color: #fff; border-radius: 9px; padding: 1px 6px; margin-left: 4px; }
+    .rubriques sup:empty { display: none; }
+    .avis-admin.nouvelle { border-left-color: #b4532a; }
+    .avis-admin.nouvelle .statut { background: #f8e3d6; color: #8f3d17; }
+    .avis-admin.traitee { border-left-color: #5f8a4e; opacity: .85; }
+    .avis-admin.traitee .statut { background: #e5efdf; color: #3f6a2f; }
+    .avis-admin .produit { font-family: var(--display); font-size: 24px; margin: 10px 0 6px; color: var(--charbon); }
+    .avis-admin .produit b { color: var(--safran); font-weight: 500; }
+    .avis-admin .coord { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+    .avis-admin .coord a { color: var(--argile); }
+    .avis-admin .msg { margin: 10px 0 0; font-size: 15px; color: #3b342d; white-space: pre-line; overflow-wrap: anywhere; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -57,38 +72,47 @@
   <form class="connexion" id="connexion">
     <img src="assets/logo-izri.png" alt="iZRI">
     <h1>Espace admin</h1>
-    <p>Les avis des visiteurs, réservés à vous seul.</p>
+    <p>Les avis et les commandes, réservés à vous seul.</p>
     <input type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
     <button class="bouton plein" type="submit">Entrer</button>
     <p class="erreur" id="erreur" role="alert"></p>
   </form>
 
-  <!-- 2. Liste des avis -->
+  <!-- 2. Avis et commandes -->
   <div id="espace" hidden>
     <header class="tete">
       <img src="assets/logo-izri.png" alt="iZRI">
-      <h1>Les avis <em>iZRI</em></h1>
+      <h1>Espace <em>iZRI</em></h1>
       <button class="sortir" id="sortir">Se déconnecter</button>
     </header>
     <div class="ligne"></div>
-    <nav class="onglets" id="onglets">
-      <button data-filtre="attente" class="actif">En attente <b data-n="attente"></b></button>
-      <button data-filtre="publie">Publiés <b data-n="publie"></b></button>
-      <button data-filtre="tous">Tous <b data-n="tous"></b></button>
+    <nav class="rubriques" id="rubriques">
+      <button data-type="avis" class="actif">Avis<sup data-badge="avis"></sup></button>
+      <button data-type="commandes">Commandes<sup data-badge="commandes"></sup></button>
     </nav>
+    <nav class="onglets" id="onglets"></nav>
     <p class="erreur" id="erreur2" role="alert" style="text-align:center"></p>
     <div class="liste-admin" id="liste"></div>
   </div>
 
   <script>
     const NOMS = { izri: 'iZRI (accueil)', akal: 'iZRI.Akal', idlissn: 'iZRI.Idlissn', tiwllafin: 'iZRI.Tiwllafin', artisanal: 'iZRI.Artisanat', community: 'iZRI.Community' };
+    const PRODUITS = { 'Saffron 1 g': 'Safran 1 g', 'Saffron 2 g': 'Safran 2 g', 'Saffron 5 g': 'Safran 5 g', 'Other': 'Autre (voir le message)' };
+    // Pour chaque rubrique : les onglets (statut → libellé) et le statut « à faire » (compté dans la pastille rouge)
+    const RUBRIQUES = {
+      avis: { onglets: { attente: 'En attente', publie: 'Publiés', tous: 'Tous' }, aFaire: 'attente',
+              vide: 'Aucun avis en attente. Tout est à jour.' },
+      commandes: { onglets: { nouvelle: 'Nouvelles', traitee: 'Traitées', tous: 'Toutes' }, aFaire: 'nouvelle',
+              vide: 'Aucune nouvelle commande pour le moment.' }
+    };
     const $ = s => document.querySelector(s);
     let mdp = '';
     try { mdp = sessionStorage.getItem('izri-admin') || ''; } catch (e) {}
-    let avis = [], filtre = 'attente';
+    const donnees = { avis: [], commandes: [] };
+    let type = 'avis', filtre = 'attente';
 
-    async function appel(methode, corps) {
-      const r = await fetch('/api/admin', {
+    async function appel(t, methode, corps) {
+      const r = await fetch('/api/admin?type=' + t, {
         method: methode,
         headers: { 'x-admin-mot-de-passe': mdp, 'Content-Type': 'application/json' },
         body: corps ? JSON.stringify(corps) : undefined
@@ -106,26 +130,50 @@
     }
 
     async function charger() {
-      avis = await appel('GET');
+      const [a, c] = await Promise.all([appel('avis', 'GET'), appel('commandes', 'GET')]);
+      donnees.avis = a; donnees.commandes = c;
       afficher();
     }
 
     function etoiles(n) { return '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>'; }
+    const dateFr = d => d ? new Date(d).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) : '';
 
     function afficher() {
-      const n = { attente: 0, publie: 0, tous: avis.length };
-      avis.forEach(a => n[a.statut]++);
-      document.querySelectorAll('[data-n]').forEach(b => b.textContent = '(' + n[b.dataset.n] + ')');
-      const l = avis.filter(a => filtre === 'tous' || a.statut === filtre);
+      const R = RUBRIQUES[type], l0 = donnees[type];
+      for (const t in RUBRIQUES) {
+        const n = donnees[t].filter(x => x.statut === RUBRIQUES[t].aFaire).length;
+        $('[data-badge="' + t + '"]').textContent = n || '';
+      }
+      document.querySelectorAll('#rubriques button').forEach(b => b.classList.toggle('actif', b.dataset.type === type));
+      const o = $('#onglets'); o.innerHTML = '';
+      for (const [f, lib] of Object.entries(R.onglets)) {
+        const b = document.createElement('button');
+        b.dataset.filtre = f; b.className = f === filtre ? 'actif' : '';
+        b.textContent = lib + ' (' + (f === 'tous' ? l0.length : l0.filter(x => x.statut === f).length) + ')';
+        o.appendChild(b);
+      }
+      const l = l0.filter(x => filtre === 'tous' || x.statut === filtre);
       const z = $('#liste'); z.innerHTML = '';
       if (!l.length) {
-        z.innerHTML = '<p class="vide-admin">' + (filtre === 'attente' ? 'Aucun avis en attente. Tout est à jour.' : 'Aucun avis ici pour le moment.') + '</p>';
+        z.innerHTML = '<p class="vide-admin"></p>';
+        z.firstChild.textContent = filtre === R.aFaire ? R.vide : 'Rien ici pour le moment.';
         return;
       }
-      l.forEach(a => z.appendChild(carte(a)));
+      l.forEach(x => z.appendChild(type === 'avis' ? carteAvis(x) : carteCommande(x)));
     }
 
-    function carte(a) {
+    function boutons(zone, t, x, liste) {
+      liste.forEach(([texte, cls, action]) => {
+        const b = document.createElement('button'); b.textContent = texte; b.className = cls;
+        b.onclick = () => {
+          if (action === 'supprimer' && !b.classList.contains('confirmer')) { b.classList.add('confirmer'); b.textContent = 'Oui, supprimer définitivement'; return; }
+          agir(t, action, x);
+        };
+        zone.appendChild(b);
+      });
+    }
+
+    function carteAvis(a) {
       const d = document.createElement('article');
       d.className = 'avis-admin ' + a.statut;
       d.innerHTML = `
@@ -138,27 +186,55 @@
       d.querySelector('.statut').textContent = a.statut === 'publie' ? 'Publié' : 'En attente';
       d.querySelector('.etoiles').innerHTML = etoiles(a.note || 5);
       d.querySelector('.fen').textContent = NOMS[a.fenetre] || a.fenetre;
-      d.querySelector('.date').textContent = a.date ? new Date(a.date).toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      d.querySelector('.date').textContent = dateFr(a.date);
       d.querySelector('blockquote').textContent = '“' + a.texte + '”';
       d.querySelector('.qui b').textContent = a.nom;
       d.querySelector('.ville').textContent = a.ville ? '· ' + a.ville : '';
       const m = d.querySelector('.mail');
       if (a.email) { m.textContent = '· ' + a.email; m.href = 'mailto:' + a.email; } else m.remove();
-
-      const act = d.querySelector('.actions');
-      const bouton = (texte, cls, f) => { const b = document.createElement('button'); b.textContent = texte; b.className = cls; b.onclick = () => f(b); act.appendChild(b); };
-      if (a.statut === 'publie') bouton('Retirer du site', 'b-masquer', () => agir('masquer', a));
-      else bouton('Publier sur le site', 'b-publier', () => agir('publier', a));
-      bouton('Supprimer', 'b-supprimer', b => {
-        if (!b.classList.contains('confirmer')) { b.classList.add('confirmer'); b.textContent = 'Oui, supprimer définitivement'; return; }
-        agir('supprimer', a);
-      });
+      boutons(d.querySelector('.actions'), 'avis', a, [
+        a.statut === 'publie' ? ['Retirer du site', 'b-masquer', 'masquer'] : ['Publier sur le site', 'b-publier', 'publier'],
+        ['Supprimer', 'b-supprimer', 'supprimer']
+      ]);
       return d;
     }
 
-    async function agir(action, a) {
+    function carteCommande(c) {
+      const d = document.createElement('article');
+      d.className = 'avis-admin ' + c.statut;
+      d.innerHTML = `
+        <div class="haut-carte"><span class="statut"></span><span class="fen">iZRI.Akal</span><span class="date"></span></div>
+        <p class="produit"><b></b> × <span class="nb"></span></p>
+        <div class="qui"><b class="nom"></b> <span class="ville"></span></div>
+        <div class="coord"></div>
+        <p class="msg"></p>
+        <div class="actions"></div>`;
+      d.querySelector('.statut').textContent = c.statut === 'traitee' ? 'Traitée' : 'Nouvelle';
+      d.querySelector('.date').textContent = dateFr(c.date);
+      d.querySelector('.produit b').textContent = PRODUITS[c.produit] || c.produit;
+      d.querySelector('.nb').textContent = c.quantite;
+      d.querySelector('.nom').textContent = c.nom;
+      d.querySelector('.ville').textContent = c.ville ? '· ' + c.ville : '';
+      const co = d.querySelector('.coord');
+      const lien = (texte, href) => { const a = document.createElement('a'); a.textContent = texte; a.href = href; a.target = '_blank'; a.rel = 'noopener'; co.appendChild(a); };
+      if (c.instagram) lien('Instagram : @' + c.instagram, 'https://www.instagram.com/' + encodeURIComponent(c.instagram) + '/');
+      if (c.telephone) {
+        const num = c.telephone.replace(/[^\d+]/g, '');
+        lien('Tél : ' + c.telephone, 'tel:' + num);
+        lien('WhatsApp', 'https://wa.me/' + num.replace(/^\+/, '').replace(/^0/, '212'));
+      }
+      const m = d.querySelector('.msg');
+      if (c.message) m.textContent = '« ' + c.message + ' »'; else m.remove();
+      boutons(d.querySelector('.actions'), 'commandes', c, [
+        c.statut === 'traitee' ? ['Remettre en nouvelle', 'b-masquer', 'rouvrir'] : ['Marquer comme traitée', 'b-publier', 'traiter'],
+        ['Supprimer', 'b-supprimer', 'supprimer']
+      ]);
+      return d;
+    }
+
+    async function agir(t, action, x) {
       $('#erreur2').textContent = '';
-      try { await appel('POST', { action, id: a.id }); await charger(); }
+      try { await appel(t, 'POST', { action, id: x.id }); await charger(); }
       catch (e) { $('#erreur2').textContent = message(e); }
     }
 
@@ -174,11 +250,13 @@
       } catch (err) { $('#erreur').textContent = message(err); }
     });
     $('#sortir').onclick = () => { try { sessionStorage.removeItem('izri-admin'); } catch (e) {} location.reload(); };
+    $('#rubriques').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      type = b.dataset.type; filtre = RUBRIQUES[type].aFaire; afficher();
+    });
     $('#onglets').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      filtre = b.dataset.filtre;
-      document.querySelectorAll('#onglets button').forEach(x => x.classList.toggle('actif', x === b));
-      afficher();
+      filtre = b.dataset.filtre; afficher();
     });
 
     if (mdp) charger().then(ouvrir).catch(() => { mdp = ''; });

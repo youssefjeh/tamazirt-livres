@@ -1,11 +1,12 @@
-// Outils partagés par les fonctions des avis (netlify/functions).
+// Outils partagés par les fonctions des avis et des commandes (netlify/functions).
 import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 export const FENETRES = ['izri', 'idlissn', 'tiwllafin', 'akal', 'artisanal', 'community'];
 
 // Tous les avis sont rangés dans le magasin « avis » de Netlify Blobs, un avis par clé.
-export const magasin = () => getStore({ name: 'avis', consistency: 'strong' });
+// Les commandes (formulaire « commande » de la page Akal) sont dans le magasin « commandes ».
+export const magasin = (nom = 'avis') => getStore({ name: nom === 'commandes' ? 'commandes' : 'avis', consistency: 'strong' });
 
 const court = (v, max) => String(v ?? '').trim().slice(0, max);
 
@@ -26,8 +27,26 @@ export function nettoyer(champs, id, date) {
   };
 }
 
-export async function tousLesAvis() {
-  const s = magasin();
+// Commande envoyée depuis la page Akal (statut « nouvelle » jusqu'à ce que tu la marques traitée).
+export const PRODUITS = ['Saffron 1 g', 'Saffron 2 g', 'Saffron 5 g', 'Other'];
+export function nettoyerCommande(champs, id, date) {
+  const produit = PRODUITS.includes(champs.produit) ? champs.produit : 'Other';
+  return {
+    id: court(id, 80) || crypto.randomUUID(),
+    nom: court(champs.name || champs.nom, 60),
+    instagram: court(champs.instagram, 40).replace(/^@+/, '').replace(/[^A-Za-z0-9._]/g, ''),
+    telephone: court(champs.telephone, 30),
+    ville: court(champs.ville, 60),
+    produit,
+    quantite: Math.min(50, Math.max(1, parseInt(champs.quantite, 10) || 1)),
+    message: court(champs.message, 600),
+    date: date || new Date().toISOString(),
+    statut: 'nouvelle'
+  };
+}
+
+export async function tousLesAvis(nom = 'avis') {
+  const s = magasin(nom);
   const { blobs } = await s.list();
   const l = await Promise.all(blobs.map(b => s.get(b.key, { type: 'json' })));
   return l.filter(Boolean).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
