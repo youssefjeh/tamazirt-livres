@@ -31,6 +31,9 @@ export function nettoyer(champs, id, date) {
 }
 
 // Commande envoyée depuis la page Akal (statut « nouvelle » jusqu'à ce que tu la marques traitée).
+// Phone: digits, spaces, + - . ( ) and 8 to 15 digits; Instagram: letters, digits, . and _
+export const telephoneOk = t => /^[+\d\s().-]+$/.test(t) && /^\d{8,15}$/.test(t.replace(/\D/g, ''));
+export const instagramOk = i => /^[A-Za-z0-9._]{1,30}$/.test(i);
 export const PRODUITS = ['Saffron 1 g', 'Saffron 2 g', 'Saffron 5 g', 'Other'];
 export function nettoyerCommande(champs, id, date) {
   const produit = PRODUITS.includes(champs.produit) ? champs.produit : 'Other';

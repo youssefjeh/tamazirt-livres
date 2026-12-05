@@ -220,7 +220,7 @@
         </div>
         <div class="deux-champs">
           <label>Name<input name="name" required maxlength="60" autocomplete="name"></label>
-          <label>Phone / WhatsApp<input name="telephone" type="tel" maxlength="30" autocomplete="tel"></label>
+          <label>Phone / WhatsApp<input name="telephone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+212 6 12 34 56 78"></label>
         </div>
         <label>Instagram <small>(optional)</small><input name="instagram" maxlength="40" placeholder="@your.account" autocapitalize="off" spellcheck="false"></label>
         <p class="avis-note aide">Give us a phone number or your Instagram, so we can confirm your order.</p>
@@ -229,7 +229,7 @@
           <label>City<input name="ville" required maxlength="80" autocomplete="off" placeholder="Start typing…"></label>
         </div>
         <label>Delivery address<input name="adresse" required maxlength="200" autocomplete="street-address" placeholder="Street, number, district…"></label>
-        <label>Message <small>(optional)</small><textarea name="message" rows="2" maxlength="600"></textarea></label>
+        <label class="champ-message" hidden>Your request<textarea name="message" rows="3" maxlength="600" placeholder="Tell us what you would like…"></textarea></label>
         <button class="bouton plein" type="submit">Check my order</button>
         <p class="avis-message" role="status"></p>
         <p class="avis-note">You pay nothing now: we contact you to confirm the price and delivery.</p>
@@ -260,7 +260,7 @@
   <footer class="pied-accueil"></footer>
 
   <script src="assets/izri.js?v=9"></script>
-  <script src="assets/langues.js?v=12"></script>
+  <script src="assets/langues.js?v=13"></script>
   <script src="assets/avis.js?v=11"></script>
   <script src="assets/lieu.js?v=4"></script>
   <script>
@@ -295,6 +295,10 @@
     const sel = document.getElementById('commande-produit');
     AKAL.formats.forEach(f => sel.add(new Option('Saffron ' + f.poids + (f.prix ? ' · ' + f.prix : ''), 'Saffron ' + f.poids)));
     sel.add(new Option('Other (see message)', 'Other'));
+    // « Other » : the request box appears and becomes required
+    const champMessage = document.querySelector('#commande .champ-message');
+    const majMessage = () => { const autre = sel.value === 'Other'; champMessage.hidden = !autre; champMessage.style.display = autre ? '' : 'none'; champMessage.querySelector('textarea').required = autre; };
+    sel.addEventListener('change', majMessage); majMessage();
     // Two choices for the visitor: « Order on the site » (this form) or « Order on Instagram » (direct message)
     document.querySelectorAll('[data-commande]').forEach(a => a.addEventListener('click', e => {
       if (typeof dlg.showModal !== 'function') return;
@@ -308,9 +312,13 @@
     fc.addEventListener('submit', e => {
       e.preventDefault();
       const msg = fc.querySelector('.etape-form .avis-message');
-      if (!fc.telephone.value.trim() && !fc.instagram.value.trim()) {
-        msg.textContent = 'Please give a phone number or your Instagram.'; msg.className = 'avis-message erreur'; fc.telephone.focus(); return;
-      }
+      const erreur = (texte, champ) => { msg.textContent = texte; msg.className = 'avis-message erreur'; champ.focus(); };
+      const tel = fc.telephone.value.trim(), ig = fc.instagram.value.trim().replace(/^@+/, '');
+      if (!tel && !ig) return erreur('Please give a phone number or your Instagram.', fc.telephone);
+      // Phone: only digits, spaces, + - . ( ), and 8 to 15 digits
+      if (tel && !(/^[+\d\s().-]+$/.test(tel) && /^\d{8,15}$/.test(tel.replace(/\D/g, '')))) return erreur('Please enter a valid phone number (digits only, e.g. +212 6 12 34 56 78).', fc.telephone);
+      if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return erreur('Please enter a valid Instagram account (letters, numbers, . and _).', fc.instagram);
+      if (sel.value === 'Other' && !fc.message.value.trim()) return erreur('Please tell us what you would like.', fc.message);
       msg.textContent = '';
       const insta = fc.instagram.value.trim().replace(/^@+/, '');
       fc.querySelector('.recu-qui').textContent = fc.elements['name'].value.trim();
@@ -318,7 +326,7 @@
         ['Product', sel.selectedOptions[0].textContent], ['Quantity', fc.quantite.value],
         ['Name', fc.elements['name'].value], ['Phone / WhatsApp', fc.telephone.value], ['Instagram', insta && '@' + insta],
         ['Delivery address', [fc.adresse.value, fc.ville.value, nomPays(fc.pays.value)].map(x => x.trim()).filter(Boolean).join(', ')],
-        ['Message', fc.message.value]
+        ['Your request', sel.value === 'Other' ? fc.message.value : '']
       ];
       const dl = fc.querySelector('.recu-lignes'); dl.innerHTML = '';
       lignes.filter(([, v]) => String(v || '').trim()).forEach(([k, v]) => {
@@ -336,7 +344,7 @@
       if (local) { msg.textContent = 'Preview: the form will send orders once the site is online (Netlify).'; msg.className = 'avis-message info'; return; }
       msg.textContent = 'Sending…'; msg.className = 'avis-message';
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(fc)).toString() })
-        .then(r => { if (!r.ok) throw 0; fc.reset(); remplirPays(fc.pays); msg.textContent = ''; etape('merci'); })
+        .then(r => { if (!r.ok) throw 0; fc.reset(); remplirPays(fc.pays); majMessage(); msg.textContent = ''; etape('merci'); })
         .catch(() => { msg.textContent = 'Sorry, it did not work. Please try again, or write to us on Instagram.'; msg.className = 'avis-message erreur'; });
     };
     dlg.addEventListener('close', () => etape('form'));
